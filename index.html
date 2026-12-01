@@ -1,461 +1,328 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>P.A.A.A.S.</title>
+<title>光影 Luce &amp; Ombra · P.A.A.A.S.</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@400;700&display=swap">
 <style>
-  :root { color-scheme: light dark; --bg:#f4f6f8; --fg:#1b1b1b; --card:#ffffff; --acc:#1F3A5F; --mut:#5a6470; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg:#15181d; --fg:#eef1f4; --card:#1f242b; --acc:#7fb0e0; --mut:#9aa5b1; }
-  }
-  :root[data-theme="dark"] { --bg:#15181d; --fg:#eef1f4; --card:#1f242b; --acc:#7fb0e0; --mut:#9aa5b1; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,sans-serif; line-height:1.5;
-         padding: env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px); }
-  header, section { max-width:760px; margin:0 auto 18px; }
-  header { padding-top:24px; text-align:center; }
-  h1 { margin:0 0 6px; color:var(--acc); font-size:1.8rem; }
-  h2 { margin:0 0 6px; color:var(--acc); font-size:1.2rem; }
-  h3 { margin:14px 0 4px; font-size:.95rem; color:var(--mut); text-transform:uppercase; letter-spacing:.04em; }
-  section { background:var(--card); border-radius:14px; padding:18px 20px; box-shadow:0 4px 18px rgba(0,0,0,.08); }
-  .file { color:var(--mut); font-size:.85rem; margin:0 0 8px; }
-  p, li { font-size:.97rem; }
-  ul { margin:6px 0 0; padding-left:20px; }
-  .gate { text-align:center; }
-  input, textarea { width:100%; padding:10px; font-size:1rem; border-radius:8px; border:1px solid #9aa5b1; background:transparent; color:var(--fg); margin:4px 0; font-family:inherit; }
-  button { margin-top:10px; padding:10px 16px; border:0; border-radius:8px; background:var(--acc); color:#fff; font-size:1rem; cursor:pointer; }
-  #esito, #msg, #upload-note { min-height:1.4em; margin-top:10px; font-weight:600; }
-  #ladro { position:fixed; width:48px; height:48px; pointer-events:none; transform:translate(-50%,-50%);
-           font-size:40px; line-height:48px; text-align:center; z-index:5; }
-  article { border-top:1px solid #9aa5b1; padding-top:10px; margin-top:12px; }
+:root,:root[data-theme="dark"]{--bg:#0a0a0c;--fg:#ece4d3;--card:#131317;--red:#d1141f;--hot:#ff4d58;--gold:#c9a24a;--line:#3a3a44;--tape:rgba(236,228,211,.16);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(rgba(236,228,211,.05) 1px,transparent 1px);background-size:5px 5px;color:var(--fg);font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+.hero{display:flex;gap:14px;align-items:center;margin:6px 0 16px}
+.dg,h1,.k,.big,.card h3,.tag,nav b{font-family:"Dela Gothic One",Impact,"Arial Black",sans-serif;font-weight:400}
+.vk{writing-mode:vertical-rl;font-size:58px;line-height:1;color:var(--red);letter-spacing:4px;font-family:"Dela Gothic One",Impact,sans-serif}
+h1{font-size:34px;line-height:1.05;margin:0;text-transform:uppercase;text-shadow:3px 3px 0 var(--red)}
+.sub{margin:8px 0 0;font-size:12px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+nav button{background:var(--card);color:var(--fg);border:2px solid var(--fg);padding:6px 11px;font:inherit;font-size:14px;cursor:pointer;transform:rotate(-1deg);box-shadow:3px 3px 0 var(--line)}
+nav button:nth-child(even){transform:rotate(1deg)}
+nav b{color:var(--hot);margin-right:5px}
+nav button.on{background:var(--red);border-color:var(--red);color:#f6f0e4;box-shadow:3px 3px 0 var(--fg)}
+nav button.on b{color:#f6f0e4}
+nav button.paaas-btn{border-color:var(--gold);color:var(--gold)}
+nav button.paaas-btn b{color:var(--gold)}
+section{display:none}section.on{display:block}
+.card{position:relative;background:var(--card);border:2px solid var(--fg);padding:16px 14px 12px;margin:20px 0;box-shadow:5px 5px 0 var(--red)}
+.card::before{content:"";position:absolute;top:-11px;left:18px;width:64px;height:18px;background:var(--tape);transform:rotate(-3deg)}
+.card h3{margin:0 0 4px;font-size:18px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:2px 14px}
+.k{font-size:30px;color:var(--hot);line-height:1.1}
+.big{font-size:44px;color:var(--hot);line-height:1}
+.tag{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:1px 7px;margin-right:6px}
+.l{background:var(--fg);color:var(--bg)}.o{background:var(--red);color:#f6f0e4}
+.sw{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1px solid var(--fg)}
+input,select,textarea{width:100%;box-sizing:border-box;background:var(--bg);color:var(--fg);border:2px solid var(--line);padding:8px;font:inherit;margin:4px 0 10px;border-radius:0}
+label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.btn{background:var(--red);color:#f6f0e4;border:2px solid var(--fg);padding:8px 16px;font:inherit;cursor:pointer;box-shadow:3px 3px 0 var(--fg)}
+.small{font-size:13px;opacity:.78}
+a{color:var(--hot)}
+p{margin:6px 0}
+.cv{width:96px;flex:none}.cv svg{display:block;width:100%;height:auto}.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}.deck .cv{width:auto;cursor:pointer}
+:root[data-theme="light"]{--bg:#efe6d2;--fg:#1b1410;--card:#f8f1e1;--red:#c1121f;--hot:#a50f1b;--gold:#7a5a12;--line:#cdbd98;--tape:rgba(0,0,0,.12);color-scheme:light}
+.tools{display:flex;gap:8px;margin:-6px 0 16px;flex-wrap:wrap}.sm{padding:4px 10px;font-size:13px}
+.shu{width:14px;height:14px;fill:var(--hot);vertical-align:-2px;margin-right:6px}
+summary{cursor:pointer}
+.card h4{margin:12px 0 2px;color:var(--gold);font-size:15px}
 
-  /* Stili app Luce & Ombra quando viene aperta */
-  body.lo-mode {
-    --bg:#0a0a0c; --fg:#ece4d3; --card:#131317; --red:#d1141f; --hot:#ff4d58;
-    --gold:#c9a24a; --line:#3a3a44; --tape:rgba(236,228,211,.16); color-scheme:dark;
-    background-color:var(--bg);
-    background-image:radial-gradient(rgba(236,228,211,.05) 1px,transparent 1px);
-    background-size:5px 5px;
-    font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
-    line-height:1.6;
-  }
-  body.lo-mode[data-lo-theme="light"] {
-    --bg:#efe6d2; --fg:#1b1410; --card:#f8f1e1; --red:#c1121f; --hot:#a50f1b;
-    --gold:#7a5a12; --line:#cdbd98; --tape:rgba(0,0,0,.12); color-scheme:light;
-  }
-  #lo-view main { max-width:720px; margin:0 auto; padding:16px 16px 40px; }
-  #lo-view .hero { display:flex; gap:14px; align-items:center; margin:6px 0 16px; }
-  #lo-view .dg,#lo-view h1,#lo-view .k,#lo-view .big,#lo-view .card h3,#lo-view .tag,#lo-view nav b { font-family:"Dela Gothic One",Impact,"Arial Black",sans-serif; font-weight:400; }
-  #lo-view .vk { writing-mode:vertical-rl; font-size:58px; line-height:1; color:var(--red); letter-spacing:4px; font-family:"Dela Gothic One",Impact,sans-serif; }
-  #lo-view h1 { font-size:34px; line-height:1.05; margin:0; text-transform:uppercase; text-shadow:3px 3px 0 var(--red); color:var(--fg); }
-  #lo-view .sub { margin:8px 0 0; font-size:12px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; }
-  #lo-view nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-  #lo-view nav button { background:var(--card); color:var(--fg); border:2px solid var(--fg); padding:6px 11px; font:inherit; font-size:14px; cursor:pointer; transform:rotate(-1deg); box-shadow:3px 3px 0 var(--line); margin-top:0; border-radius:0; }
-  #lo-view nav button:nth-child(even) { transform:rotate(1deg); }
-  #lo-view nav b { color:var(--hot); margin-right:5px; }
-  #lo-view nav button.on { background:var(--red); border-color:var(--red); color:#f6f0e4; box-shadow:3px 3px 0 var(--fg); }
-  #lo-view nav button.on b { color:#f6f0e4; }
-  #lo-view section { display:none; border-radius:0; box-shadow:none; }
-  #lo-view section.on { display:block; }
-  #lo-view .card { position:relative; background:var(--card); border:2px solid var(--fg); padding:16px 14px 12px; margin:20px 0; box-shadow:5px 5px 0 var(--red); }
-  #lo-view .card::before { content:""; position:absolute; top:-11px; left:18px; width:64px; height:18px; background:var(--tape); transform:rotate(-3deg); }
-  #lo-view .card h3 { margin:0 0 4px; font-size:18px; color:var(--gold); text-transform:none; letter-spacing:0; }
-  #lo-view .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:2px 14px; }
-  #lo-view .k { font-size:30px; color:var(--hot); line-height:1.1; }
-  #lo-view .big { font-size:44px; color:var(--hot); line-height:1; }
-  #lo-view .tag { display:inline-block; font-size:11px; letter-spacing:2px; text-transform:uppercase; padding:1px 7px; margin-right:6px; }
-  #lo-view .l { background:var(--fg); color:var(--bg); }
-  #lo-view .o { background:var(--red); color:#f6f0e4; }
-  #lo-view .sw { display:inline-block; width:14px; height:14px; margin-right:6px; vertical-align:-2px; border:1px solid var(--fg); }
-  #lo-view input,#lo-view select,#lo-view textarea { width:100%; background:var(--bg); color:var(--fg); border:2px solid var(--line); padding:8px; font:inherit; margin:4px 0 10px; border-radius:0; }
-  #lo-view label { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); }
-  #lo-view .btn { background:var(--red); color:#f6f0e4; border:2px solid var(--fg); padding:8px 16px; font:inherit; cursor:pointer; box-shadow:3px 3px 0 var(--fg); border-radius:0; margin-top:0; }
-  #lo-view .small { font-size:13px; opacity:.78; }
-  #lo-view a { color:var(--hot); }
-  #lo-view p { margin:6px 0; }
-  #lo-view .cv { width:96px; flex:none; } #lo-view .cv svg { display:block; width:100%; height:auto; }
-  #lo-view .deck { display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:10px; } #lo-view .deck .cv { width:auto; cursor:pointer; }
-  #lo-view .tools { display:flex; gap:8px; margin:-6px 0 16px; flex-wrap:wrap; } #lo-view .sm { padding:4px 10px; font-size:13px; }
-  #lo-view .shu { width:14px; height:14px; fill:var(--hot); vertical-align:-2px; margin-right:6px; }
-  #lo-view summary { cursor:pointer; }
-  #lo-view .card h4 { margin:12px 0 2px; color:var(--gold); font-size:15px; }
+/* Vista P.A.A.A.S. con Ninja e PDF/Dispense */
+#paaas-modal{display:none;position:fixed;inset:0;z-index:30;overflow:auto;background:var(--bg);color:var(--fg);padding:18px 16px 48px}
+#paaas-modal.open{display:block}
+.paaas-wrap{max-width:760px;margin:0 auto}
+.paaas-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.paaas-gate{text-align:center}
+#esito{min-height:1.4em;margin-top:10px;font-weight:700;color:var(--gold)}
+#ladro{display:none;position:fixed;width:48px;height:48px;pointer-events:none;transform:translate(-50%,-50%);font-size:40px;line-height:48px;text-align:center;z-index:40}
+#ladro.on{display:block}
+#paaas-modal ul{margin:6px 0 0;padding-left:20px}
+#paaas-modal article{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><symbol id="sh" viewBox="0 0 24 24"><path d="M12 1l2.5 7.5L22 6l-4 6 4 6-7.5-2.5L12 23l-2.5-7.5L2 18l4-6-4-6 7.5 2.5z"/></symbol></svg>
+<main>
+<div class="hero"><div class="vk">光影</div><div><h1>Luce<br>&amp; Ombra</h1><p class="sub">Oroscopo · Numeri · Carte · Chakra</p></div></div>
+<nav id="nav"></nav>
+<div class="tools">
+  <button class="btn sm" id="bt" type="button">日 Giorno</button>
+  <button class="btn sm" id="open-paaas-tool" type="button">🥷 P.A.A.A.S. &amp; PDF</button>
+</div>
 
-<div id="paaas-view">
-  <header>
-    <h1>P.A.A.A.S.</h1>
-    <p class="file">Materiale raccolto, diviso per sezioni</p>
-  </header>
+<section id="home">
+ <div class="card"><h3><svg class="shu"><use href="#sh"/></svg>光影, l’ombra chiara</h3><p>Luce e ombra che si tengono insieme: un posto per leggere carte, numeri e segni senza dover scegliere tra buio e luce.</p></div>
+ <div class="card"><h3><svg class="shu"><use href="#sh"/></svg>Carta del giorno</h3><div id="cdg"></div></div>
+ <div class="card"><h3><svg class="shu"><use href="#sh"/></svg>Haiku del giorno</h3><div id="hk" style="font-style:italic;font-size:1.05em"></div></div>
+</section>
+<section id="oroscopo"><div class="card"><label>Il tuo segno</label><select id="oz"></select><div id="oout"></div></div></section>
+<section id="segni"><div class="grid" id="zgrid"></div></section>
 
-  <section class="gate">
-    <h2>Ingresso</h2>
-    <p>Indovinello (solo per gioco):<br><em>Cosa ha le chiavi ma non apre nessuna porta?</em></p>
-    <input id="risposta" type="text" placeholder="La tua risposta" autocomplete="off">
-    <button id="invia" type="button">Entra</button>
-    <div id="esito"></div>
-  </section>
+<section id="numeri"><div class="card"><label>Data di nascita</label><input type="date" id="dn"><label>Nome completo</label><input id="nm" placeholder="Nome e cognome"><div id="nout"></div></div></section>
 
-  <div id="materiale" hidden>
+<section id="carte">
+ <div class="card"><div class="k">26</div><h3>Svezzamento - 8</h3><p>Il passaggio dal farsi nutrire al reggersi da sole. Il nome vale 4, come la carta 40.</p><p><span class="tag l">Luce</span>autonomia, cura di sé</p><p><span class="tag o">Ombra</span>attaccamento a ciò che non nutre più</p></div>
+ <div class="card"><div class="k">40</div><h3>Tamas, il primo Guna - 4</h3><p>La fase densa che precede il movimento. Il nome vale 9: un ciclo sta per chiudersi.</p><p><span class="tag l">Luce</span>fondamenta, riposo che prepara</p><p><span class="tag o">Ombra</span>inerzia, pesantezza, paura di muoversi</p></div>
+ <p class="small">Insieme: 66, poi 12, poi 3. Prima la base (4), poi l’autonomia (8), poi l’espressione (3).</p>
+ <div class="card"><h3>Calcola un’altra carta</h3><label>Numero (1-60)</label><input type="number" id="cn" min="1" max="60" value="26"><label>Nome della carta (facoltativo)</label><input id="cname" placeholder="Es. Svezzamento"><div id="cout"></div></div>
+ <div class="card"><h3>Il mazzo (1-60)</h3><p class="small">Tocca una carta per leggerla. I nomi sono di fantasia, ispirati ai temi del mazzo: non sono quelli ufficiali del libro.</p><div class="deck" id="deck"></div></div>
+</section>
 
-    <section>
-      <h2>光影 Luce &amp; Ombra</h2>
-      <p class="file">Oroscopo · Numeri · Carte · Chakra · Blog</p>
-      <p>Apri la sezione dedicata a carte, numeri, oroscopo e blog.</p>
-      <button id="apri-lo" type="button">Entra in Luce &amp; Ombra</button>
-    </section>
+<section id="gioco"><div class="card"><h3>Cinque carte: sì o no</h3><p class="small">Una carta dritta vale sì, una rovesciata vale no. Inserisci le carte uscite oppure estrai a caso. I nomi delle cinque posizioni si possono modificare e restano salvati su questo dispositivo.</p><div id="gr"></div><button class="btn" id="gcalc" type="button">Calcola</button> <button class="btn" id="grnd" type="button" style="background:var(--card)">Estrai a caso</button></div><div id="gout"></div></section>
+<section id="chakra"><div id="chk"></div></section>
 
-    <section>
-      <h2>PDF</h2>
-      <p class="file">Apri o scarica i file</p>
-      <ul id="pdf"></ul>
-    </section>
+<section id="frasi">
+ <div class="card"><h3>Le tue frasi</h3><label>Nuova frase</label><textarea id="ft" rows="3" placeholder="Scrivi una frase da usare negli oroscopi"></textarea>
+ <label>Tipo</label><select id="fk"><option value="l">Luce</option><option value="o">Ombra</option></select>
+ <label>Per quale segno?</label><select id="fs"></select>
+ <button class="btn" id="fadd" type="button">Aggiungi</button>
+ <p class="small">Le frasi restano salvate solo su questo dispositivo e compaiono negli oroscopi.</p></div>
+ <div id="flist"></div>
+</section>
+<section id="dispense"><div id="dlist"></div><div id="dread"></div></section>
 
-    <section>
-      <h2>Informatica · CICS, primo anno</h2>
-      <p class="file">Dispensa_CICS_Anno_1_1.pdf · 42 pagine</p>
-      <p>Manuale su mainframe, COBOL e CICS, con un solo esempio guida: la transazione SALD. Sei capitoli: CICS e task, pseudo-conversazionalità e COMMAREA, LINK/XCTL/RETURN, mappe BMS, il programma SALD001, gli strumenti CEDA, CEMT, CECI e CEDF. In fondo glossario ed errori tipici.</p>
-    </section>
+<section id="blog">
+ <div class="card">
+  <h3>P.A.A.A.S. · Archivio &amp; PDF</h3>
+  <p class="small">Apri la sezione P.A.A.A.S. con il ninja, l’indovinello e i PDF/dispense collegate.</p>
+  <button class="btn sm" id="open-paaas-blog" type="button">🥷 Apri P.A.A.A.S.</button>
+ </div>
+ <div id="blg"></div>
+</section>
 
-    <section>
-      <h2>Ripassi</h2>
-      <p class="file">Ripasso_Hopper_CICS_Psicofisica.pdf · Cloni_ripasso.pdf</p>
-      <h3>Hopper e Grace Hopper</h3>
-      <p>Grace Hopper ha creato il primo compilatore e FLOW-MATIC. Hopper è un disassemblatore: rende leggibile un programma già compilato.</p>
-      <h3>Psicofisica</h3>
-      <p>Soglie, metodi dei limiti, dell'aggiustamento e degli stimoli costanti, leggi di Weber, Fechner e Stevens, teoria della detezione del segnale.</p>
-      <h3>Cloni</h3>
-      <p>Definizione in biologia e informatica, esempi (gemelli, Dolly, git clone), pro e contro.</p>
-    </section>
+<p class="small" style="margin-top:26px;text-align:center">Strumento di riflessione simbolica: non predice il futuro.</p>
+<p class="small" style="text-align:center">© 2026 Luce &amp; Ombra. Tutti i diritti riservati. Progetto non ufficiale: non è affiliato a Davide Americo, Andrea Tomassini o Armenia, autori ed editore dell’oracolo Luce &amp; Ombra. I nomi delle carte sono di fantasia.</p>
+</main>
 
-    <section>
-      <h2>Francese · Corpo umano</h2>
-      <p class="file">fad_franc_ais_corps_humain.pdf (due copie identiche)</p>
-      <p>Risposte alle domande delle pagine 16-26: pelle, ossa, muscoli lisci e striati, cuore, aritmie, apparati respiratorio, digerente, circolatorio e nervoso, pasto equilibrato.</p>
-    </section>
-
-    <section>
-      <h2>Francese · Alimentazione della settimana</h2>
-      <p class="file">FAD_-_re_gime_alimentaire_de_la_semaine.pdf</p>
-      <p>Piano settimanale con colazione, pranzo, merenda e cena. La conclusione lo giudica equilibrato e vario.</p>
-    </section>
-
-    <section>
-      <h2>Anatomia · Regioni addominali</h2>
-      <p class="file">Fad_Igiene_2.PNG</p>
-      <p>Le nove regioni dell'addome e la posizione di fegato, stomaco, colon, intestino tenue e appendice.</p>
-    </section>
-
-    <section>
-      <h2>Volantino · Gift Cross</h2>
-      <p class="file">Volantino_Gift_Cross.pdf</p>
-      <p>Raccolta di giochi e peluche per i bambini che passeranno le feste senza famiglia, senza casa, senza pace. Si lasciano nei punti di raccolta del comune e nelle biblioteche <strong>entro il 23 dicembre</strong>.</p>
-    </section>
-
-    <section>
-      <h2>Ricette</h2>
-      <p class="file">Ricette salvate nella pagina, con foto facoltativa</p>
-      <input id="cerca" type="search" placeholder="Cerca per titolo o ingrediente">
-      <h3>Nuova ricetta</h3>
-      <input id="r-titolo" type="text" placeholder="Titolo">
-      <textarea id="r-ing" rows="4" placeholder="Ingredienti, uno per riga"></textarea>
-      <textarea id="r-proc" rows="5" placeholder="Procedimento"></textarea>
-      <input id="r-foto" type="file" accept="image/*">
-      <button id="salva" type="button">Salva ricetta</button>
-      <div id="msg"></div>
-      <div id="upload-note"></div>
-      <div id="ricette-list"></div>
-    </section>
-
-    <section>
-      <h2>Da leggere ancora</h2>
-      <p>File nella lista ma non ancora letti: psicologia___comportamentismo.pdf, __Schema_sul_Comportamentismo (.docx e .gdoc), Caso_clinico_-_Dipendenza_da_Social_Network.gdoc, Studio_di_caso_guidato___Le_dipendenze_patologiche.docx, Compito_ed__civica.gdoc, ___La_presse_en_France.gdoc, ssstik_io_1770405385713.mp4 (video).</p>
-    </section>
-
+<!-- FINESTRA / SEZIONE P.A.A.A.S. CON NINJA, INDOVINELLO E PDF/DISPENSE -->
+<div id="paaas-modal" role="dialog" aria-modal="true" aria-labelledby="paaas-title">
+ <div class="paaas-wrap">
+  <div class="paaas-top">
+   <div>
+    <h2 id="paaas-title" style="margin:0;color:var(--gold)">P.A.A.A.S.</h2>
+    <p class="small" style="margin:0">Materiale raccolto, PDF e dispense collegate</p>
+   </div>
+   <button class="btn sm" id="close-paaas" type="button">← Torna a Luce &amp; Ombra</button>
   </div>
 
-  <div id="ladro" aria-hidden="true">🥷</div>
+  <div class="card paaas-gate">
+   <h3>Ingresso</h3>
+   <p>Indovinello (solo per gioco):<br><em>Cosa ha le chiavi ma non apre nessuna porta?</em></p>
+   <input id="risposta" type="text" placeholder="La tua risposta" autocomplete="off">
+   <button class="btn" id="invia" type="button">Entra</button>
+   <div id="esito"></div>
+  </div>
+
+  <div id="materiale" hidden>
+   <div class="card">
+    <h3>PDF &amp; Dispense collegate</h3>
+    <p class="small">Apri o scarica i file collegati</p>
+    <ul id="pdf"></ul>
+   </div>
+
+   <div class="card">
+    <h3>Informatica · CICS, primo anno</h3>
+    <p class="small"><a href="/_blob/8f337426f4d0298e241e04eb5554708a" target="_blank" rel="noopener">Dispensa_CICS_Anno_1_1.pdf</a> · 42 pagine</p>
+    <p>Manuale su mainframe, COBOL e CICS, con un solo esempio guida: la transazione SALD. Sei capitoli: CICS e task, pseudo-conversazionalità e COMMAREA, LINK/XCTL/RETURN, mappe BMS, il programma SALD001, gli strumenti CEDA, CEMT, CECI e CEDF. In fondo glossario ed errori tipici.</p>
+   </div>
+
+   <div class="card">
+    <h3>Ripassi</h3>
+    <p class="small">
+     <a href="/_blob/a162f43e5a7e293de6b0ff7d981993bc" target="_blank" rel="noopener">Ripasso_Hopper_CICS_Psicofisica.pdf</a> ·
+     <a href="/_blob/6946178fb42a70342b4f271073ded2c0" target="_blank" rel="noopener">Cloni_ripasso.pdf</a>
+    </p>
+    <h4>Hopper e Grace Hopper</h4>
+    <p>Grace Hopper ha creato il primo compilatore e FLOW-MATIC. Hopper è un disassemblatore: rende leggibile un programma già compilato.</p>
+    <h4>Psicofisica</h4>
+    <p>Soglie, metodi dei limiti, dell'aggiustamento e degli stimoli costanti, leggi di Weber, Fechner e Stevens, teoria della detezione del segnale.</p>
+    <h4>Cloni</h4>
+    <p>Definizione in biologia e informatica, esempi (gemelli, Dolly, git clone), pro e contro.</p>
+   </div>
+
+   <div class="card">
+    <h3>Francese · Corpo umano &amp; Alimentazione</h3>
+    <p class="small">
+     <a href="/_blob/d1c79402547939c33238c55a68946752" target="_blank" rel="noopener">fad_franc_ais_corps_humain.pdf</a> ·
+     <a href="/_blob/0ba43157076a3829ab5b6d0c1a4dd2f4" target="_blank" rel="noopener">FAD_-_re_gime_alimentaire_de_la_semaine.pdf</a>
+    </p>
+    <p>Corpo umano (pagine 16-26: pelle, ossa, muscoli lisci e striati, cuore, aritmie, apparati respiratorio, digerente, circolatorio e nervoso, pasto equilibrato) e piano alimentare settimanale.</p>
+   </div>
+
+   <div class="card">
+    <h3>Volantino · Gift Cross</h3>
+    <p class="small"><a href="/_blob/38195ab2ce57ab66f8af62fb97cad2a1" target="_blank" rel="noopener">Volantino_Gift_Cross.pdf</a></p>
+    <p>Raccolta di giochi e peluche per i bambini che passeranno le feste senza famiglia, senza casa, senza pace. Punti di raccolta del comune e biblioteche <strong>entro il 23 dicembre</strong>.</p>
+   </div>
+  </div>
+ </div>
 </div>
 
-<div id="lo-view" hidden>
-  <svg width="0" height="0" style="position:absolute"><symbol id="sh" viewBox="0 0 24 24"><path d="M12 1l2.5 7.5L22 6l-4 6 4 6-7.5-2.5L12 23l-2.5-7.5L2 18l4-6-4-6 7.5 2.5z"/></symbol></svg>
-  <main>
-    <div class="hero"><div class="vk">光影</div><div><h1>Luce<br>&amp; Ombra</h1><p class="sub">Oroscopo · Numeri · Carte · Chakra</p></div></div>
-    <nav id="nav"></nav>
-    <div class="tools">
-      <button class="btn sm" id="torna-paaas" type="button">← Torna a P.A.A.A.S.</button>
-      <button class="btn sm" id="bt" type="button">日 Giorno</button>
-    </div>
-
-    <section id="lo-home">
-      <div class="card"><h3><svg class="shu"><use href="#sh"/></svg>光影, l’ombra chiara</h3><p>Luce e ombra che si tengono insieme: un posto per leggere carte, numeri e segni senza dover scegliere tra buio e luce.</p></div>
-      <div class="card"><h3><svg class="shu"><use href="#sh"/></svg>Carta del giorno</h3><div id="cdg"></div></div>
-      <div class="card"><h3><svg class="shu"><use href="#sh"/></svg>Haiku del giorno</h3><div id="hk" style="font-style:italic;font-size:1.05em"></div></div>
-    </section>
-    <section id="lo-oroscopo"><div class="card"><label>Il tuo segno</label><select id="oz"></select><div id="oout"></div></div></section>
-    <section id="lo-segni"><div class="grid" id="zgrid"></div></section>
-    <section id="lo-numeri"><div class="card"><label>Data di nascita</label><input type="date" id="dn"><label>Nome completo</label><input id="nm" placeholder="Nome e cognome"><div id="nout"></div></div></section>
-    <section id="lo-carte">
-      <div class="card"><div class="k">26</div><h3>Svezzamento - 8</h3><p>Il passaggio dal farsi nutrire al reggersi da sole. Il nome vale 4, come la carta 40.</p><p><span class="tag l">Luce</span>autonomia, cura di sé</p><p><span class="tag o">Ombra</span>attaccamento a ciò che non nutre più</p></div>
-      <div class="card"><div class="k">40</div><h3>Tamas, il primo Guna - 4</h3><p>La fase densa che precede il movimento. Il nome vale 9: un ciclo sta per chiudersi.</p><p><span class="tag l">Luce</span>fondamenta, riposo che prepara</p><p><span class="tag o">Ombra</span>inerzia, pesantezza, paura di muoversi</p></div>
-      <p class="small">Insieme: 66, poi 12, poi 3. Prima la base (4), poi l’autonomia (8), poi l’espressione (3).</p>
-      <div class="card"><h3>Calcola un’altra carta</h3><label>Numero (1-60)</label><input type="number" id="cn" min="1" max="60" value="26"><label>Nome della carta (facoltativo)</label><input id="cname" placeholder="Es. Svezzamento"><div id="cout"></div></div>
-      <div class="card"><h3>Il mazzo (1-60)</h3><p class="small">Tocca una carta per leggerla. I nomi sono di fantasia, ispirati ai temi del mazzo: non sono quelli ufficiali del libro.</p><div class="deck" id="deck"></div></div>
-    </section>
-    <section id="lo-gioco"><div class="card"><h3>Cinque carte: sì o no</h3><p class="small">Una carta dritta vale sì, una rovesciata vale no. Inserisci le carte uscite oppure estrai a caso. I nomi delle cinque posizioni si possono modificare e restano salvati su questo dispositivo.</p><div id="gr"></div><button class="btn" id="gcalc" type="button">Calcola</button> <button class="btn" id="grnd" type="button" style="background:var(--card)">Estrai a caso</button></div><div id="gout"></div></section>
-    <section id="lo-chakra"><div id="chk"></div></section>
-    <section id="lo-frasi">
-      <div class="card"><h3>Le tue frasi</h3><label>Nuova frase</label><textarea id="ft" rows="3" placeholder="Scrivi una frase da usare negli oroscopi"></textarea>
-      <label>Tipo</label><select id="fk"><option value="l">Luce</option><option value="o">Ombra</option></select>
-      <label>Per quale segno?</label><select id="fs"></select>
-      <button class="btn" id="fadd" type="button">Aggiungi</button>
-      <p class="small">Le frasi restano salvate solo su questo dispositivo e compaiono negli oroscopi.</p></div>
-      <div id="flist"></div>
-    </section>
-    <section id="lo-dispense"><div id="dlist"></div><div id="dread"></div></section>
-    <section id="lo-blog"><div id="blg"></div></section>
-
-    <p class="small" style="margin-top:26px;text-align:center">Strumento di riflessione simbolica: non predice il futuro.</p>
-    <p class="small" style="text-align:center">© 2026 Luce &amp; Ombra. Tutti i diritti riservati. Progetto non ufficiale: non è affiliato a Davide Americo, Andrea Tomassini o Armenia, autori ed editore dell’oracolo Luce &amp; Ombra. I nomi delle carte sono di fantasia.</p>
-  </main>
-</div>
+<div id="ladro" aria-hidden="true">🥷</div>
 
 <script>
-  const $ = id => document.getElementById(id);
+const Z=[["Ariete","牡羊座","21 mar - 19 apr","Fuoco","coraggio","impulsività"],["Toro","牡牛座","20 apr - 20 mag","Terra","costanza","ostinazione"],["Gemelli","双子座","21 mag - 20 giu","Aria","curiosità","dispersione"],["Cancro","蟹座","21 giu - 22 lug","Acqua","protezione","chiusura"],["Leone","獅子座","23 lug - 22 ago","Fuoco","generosità","orgoglio"],["Vergine","乙女座","23 ago - 22 set","Terra","cura","critica"],["Bilancia","天秤座","23 set - 22 ott","Aria","armonia","indecisione"],["Scorpione","蠍座","23 ott - 21 nov","Acqua","profondità","controllo"],["Sagittario","射手座","22 nov - 21 dic","Fuoco","libertà","eccesso"],["Capricorno","山羊座","22 dic - 19 gen","Terra","disciplina","rigidità"],["Acquario","水瓶座","20 gen - 18 feb","Aria","visione","distacco"],["Pesci","魚座","19 feb - 20 mar","Acqua","empatia","evasione"]];
+const EL={Fuoco:"L’energia è alta: sceglila bene.",Terra:"Procedi con calma e metodo: i passi concreti ripagano.",Aria:"Parla, scrivi, confrontati: le idee si chiariscono dicendole.",Acqua:"Ascolta ciò che senti prima di decidere."};
+const NUM={1:["iniziativa, indipendenza","egoismo, impazienza"],2:["ascolto, equilibrio","dipendenza, indecisione"],3:["creatività, parola","dispersione, superficialità"],4:["struttura, basi solide","rigidità, chiusura"],5:["cambiamento, libertà","instabilità, eccessi"],6:["cura, armonia","controllo, perfezionismo"],7:["ricerca interiore, silenzio","isolamento, diffidenza"],8:["potere personale, autonomia","ossessione per il controllo"],9:["compimento, compassione","distacco, rimpianti"],11:["intuizione, ispirazione","ipersensibilità, ansia"],22:["costruire una visione concreta","pressione, perfezionismo"],33:["servizio, guida","sacrificio di sé"]};
+const LU=["Un piccolo gesto costante vale più di uno slancio grande.","Ciò che si chiude oggi libera spazio per domani.","Non ti serve la certezza: ti serve il prossimo passo.","Prenditi cura di te come faresti con qualcuno a cui tieni.","Un confine chiaro è una forma di gentilezza."];
+const OM=["Ciò che eviti oggi tornerà a bussare: guardalo in faccia.","La stanchezza può essere un segnale o una scusa: impara a distinguerla.","Non confondere la calma con l’immobilità.","Un vecchio schema prova a riprendersi la scena: riconoscilo.","Qualcosa che trattieni chiede di essere detto."];
+const GU=[["Tamas","pesantezza e pausa: rallenta, ordina, riposa."],["Rajas","movimento e desiderio: agisci, ma scegli dove."],["Sattva","chiarezza ed equilibrio: giornata per vedere bene."]];
+const CH=[["Muladhara","Radice","#c1121f","sicurezza, corpo, terra","stabilità","paura, inerzia"],["Svadhisthana","Sacrale","#e8731a","piacere, creatività, emozioni","flusso","dipendenze, senso di colpa"],["Manipura","Plesso solare","#e6c229","volontà, potere personale","determinazione","controllo, rabbia"],["Anahata","Cuore","#2f9e57","amore, compassione","apertura","chiusura, attaccamento"],["Vishuddha","Gola","#3aa0d8","espressione, verità","voce autentica","silenzio, menzogna"],["Ajna","Terzo occhio","#4b3fb5","intuizione, visione","chiarezza","illusione, confusione"],["Sahasrara","Corona","#a678d8","spirito, unità","connessione","distacco dalla realtà"]];
+const digs=n=>String(n).split("").reduce((a,b)=>a+ +b,0);
+const red=(n,m=true)=>{while(n>9&&!(m&&(n==11||n==22||n==33)))n=digs(n);return n};
+const nameVal=s=>{let t=0;for(const c of s.normalize("NFD").toLowerCase().replace(/[^a-z]/g,""))t+=(c.charCodeAt(0)-97)%9+1;return t};
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lo=a=>`<p><span class="tag l">Luce</span>${a[0]}</p><p><span class="tag o">Ombra</span>${a[1]}</p>`;
+let mine=[];
+try{mine=JSON.parse(localStorage.getItem("lo_frasi")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("lo_frasi",JSON.stringify(mine))}catch(e){}};
 
-  // Ladro che segue il cursore
-  const ladro = $('ladro');
-  let x = window.innerWidth / 2, y = window.innerHeight / 2, tx = x, ty = y;
-  window.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
-  window.addEventListener('touchmove', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
-  function segui() {
-    x += (tx - x) * 0.12; y += (ty - y) * 0.12;
-    ladro.style.left = x + 'px'; ladro.style.top = y + 'px';
-    requestAnimationFrame(segui);
-  }
-  segui();
+const tabs=[["home","忍","Home"],["oroscopo","星","Oroscopo"],["segni","座","Segni"],["numeri","数","Numeri"],["carte","札","Carte"],["gioco","五","Sì/No"],["paaas","🥷","P.A.A.A.S."],["chakra","輪","Chakra"],["frasi","言","Frasi"],["dispense","巻","Dispense"],["blog","記","Blog"]];
+$("nav").innerHTML=tabs.map(t=>`<button type="button" data-t="${t[0]}" class="${t[0]==="paaas"?"paaas-btn":""}"><b>${t[1]}</b>${t[2]}</button>`).join("");
 
-  // Ingresso: l'indovinello apre il materiale
-  function controllaRisposta() {
-    const v = $('risposta').value.trim().toLowerCase();
-    const ok = v === 'tastiera' || v === 'la tastiera';
-    $('esito').textContent = ok ? 'Giusto, il Ladro ti lascia passare.' : 'Sbagliato. Il Ladro scuote la testa.';
-    if (ok) $('materiale').hidden = false;
-  }
-  $('invia').addEventListener('click', controllaRisposta);
-  $('risposta').addEventListener('keydown', e => { if (e.key === 'Enter') controllaRisposta(); });
+function openPaaas(){
+  $("paaas-modal").classList.add("open");
+  $("ladro").classList.add("on");
+}
+function closePaaas(){
+  $("paaas-modal").classList.remove("open");
+  $("ladro").classList.remove("on");
+  if(location.hash==="#paaas")history.replaceState(null,"","#home");
+}
 
-  // Passaggio tra P.A.A.A.S. e Luce & Ombra
-  function apriLO() {
-    $('paaas-view').hidden = true;
-    $('lo-view').hidden = false;
-    ladro.hidden = true;
-    document.body.classList.add('lo-mode');
-    showLO();
-    window.scrollTo(0, 0);
-  }
-  function chiudiLO() {
-    $('lo-view').hidden = true;
-    $('paaas-view').hidden = false;
-    ladro.hidden = false;
-    document.body.classList.remove('lo-mode');
-    window.scrollTo(0, 0);
-  }
-  $('apri-lo').addEventListener('click', apriLO);
-  $('torna-paaas').addEventListener('click', chiudiLO);
+function show(){const h=(location.hash||"#home").slice(1);
+ if(h==="paaas"){openPaaas();return;}
+ const k=tabs.some(t=>t[0]==h&&t[0]!=="paaas")?h:"home";
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==k));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==k))}
 
-  // PDF
-  const PDF_FILES = [
-    { nome: 'Dispensa_CICS_Anno_1_1.pdf', url: '/_blob/8f337426f4d0298e241e04eb5554708a' },
-    { nome: 'Volantino_Gift_Cross.pdf', url: '/_blob/38195ab2ce57ab66f8af62fb97cad2a1' },
-    { nome: 'fad_franc_ais_corps_humain.pdf', url: '/_blob/d1c79402547939c33238c55a68946752' },
-    { nome: 'FAD_-_re_gime_alimentaire_de_la_semaine.pdf', url: '/_blob/0ba43157076a3829ab5b6d0c1a4dd2f4' },
-    { nome: 'Ripasso_Hopper_CICS_Psicofisica.pdf', url: '/_blob/a162f43e5a7e293de6b0ff7d981993bc' },
-    { nome: 'Cloni_ripasso.pdf', url: '/_blob/6946178fb42a70342b4f271073ded2c0' }
-  ];
-  (function mostraPdf() {
-    const ul = $('pdf');
-    if (!PDF_FILES.length) { ul.textContent = 'PDF in caricamento.'; return; }
-    PDF_FILES.forEach(f => {
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = f.url; a.textContent = f.nome; a.target = '_blank'; a.rel = 'noopener';
-      li.appendChild(a); ul.appendChild(li);
-    });
-  })();
+$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.t==="paaas"){openPaaas();return;}
+ location.hash=b.dataset.t};
+window.addEventListener("hashchange",show);
+$("open-paaas-tool").onclick=openPaaas;
+$("open-paaas-blog").onclick=openPaaas;
+$("close-paaas").onclick=closePaaas;
 
-  // Ricette
-  let db = null, assets = null, ricette = [];
-  (async () => {
-    if (window.claude) {
-      db = await claude.use('db');
-      assets = await claude.use('assets');
-    }
-    if (!assets) $('upload-note').textContent = 'Da questa vista puoi leggere le ricette; le foto si caricano da chi modifica la pagina.';
-    await caricaRicette();
-  })();
+// Ladro che segue il cursore dentro P.A.A.A.S.
+const ladro=$("ladro");
+let lx=window.innerWidth/2,ly=window.innerHeight/2,tx=lx,ty=ly;
+window.addEventListener("mousemove",e=>{tx=e.clientX;ty=e.clientY});
+window.addEventListener("touchmove",e=>{if(e.touches[0]){tx=e.touches[0].clientX;ty=e.touches[0].clientY}},{passive:true});
+function segui(){lx+=(tx-lx)*.12;ly+=(ty-ly)*.12;ladro.style.left=lx+"px";ladro.style.top=ly+"px";requestAnimationFrame(segui)}
+segui();
 
-  async function caricaRicette() {
-    if (!db) { $('ricette-list').textContent = 'Ricette non disponibili in questa vista.'; return; }
-    try {
-      const snap = await db.collection('ricette').get();
-      ricette = snap.docs.filter(d => d.exists).map(d => ({ id: d.id, ...d.data() }));
-      mostraRicette();
-    } catch (e) {
-      $('ricette-list').textContent = 'Impossibile leggere le ricette.';
-    }
-  }
+// Indovinello ingresso P.A.A.A.S.
+function controllaRisposta(){
+ const v=$("risposta").value.trim().toLowerCase();
+ const ok=v==="tastiera"||v==="la tastiera";
+ $("esito").textContent=ok?"Giusto, il Ladro ti lascia passare.":"Sbagliato. Il Ladro scuote la testa.";
+ if(ok)$("materiale").hidden=false;
+}
+$("invia").onclick=controllaRisposta;
+$("risposta").onkeydown=e=>{if(e.key==="Enter")controllaRisposta()};
 
-  function mostraRicette() {
-    const q = $('cerca').value.trim().toLowerCase();
-    const box = $('ricette-list');
-    box.textContent = '';
-    ricette
-      .filter(r => !q || (String(r.titolo || '') + ' ' + String(r.ingredienti || '')).toLowerCase().includes(q))
-      .forEach(r => {
-        const art = document.createElement('article');
-        const h = document.createElement('h3');
-        h.textContent = r.titolo || 'Senza titolo';
-        h.style.textTransform = 'none';
-        art.appendChild(h);
-        if (r.fotoId) {
-          const img = document.createElement('img');
-          img.src = '/_blob/' + r.fotoId;
-          img.alt = r.titolo || '';
-          img.style.cssText = 'max-width:100%;border-radius:10px;margin:6px 0';
-          art.appendChild(img);
-        }
-        const ing = document.createElement('p'); ing.textContent = 'Ingredienti: ' + (r.ingredienti || '');
-        const proc = document.createElement('p'); proc.textContent = r.procedimento || '';
-        art.appendChild(ing); art.appendChild(proc);
-        box.appendChild(art);
-      });
-    if (!box.children.length) box.textContent = 'Nessuna ricetta.';
-  }
-  $('cerca').addEventListener('input', mostraRicette);
+// PDF collegati ai file
+const PDF_FILES=[
+ {nome:"Dispensa_CICS_Anno_1_1.pdf",url:"/_blob/8f337426f4d0298e241e04eb5554708a"},
+ {nome:"Volantino_Gift_Cross.pdf",url:"/_blob/38195ab2ce57ab66f8af62fb97cad2a1"},
+ {nome:"fad_franc_ais_corps_humain.pdf",url:"/_blob/d1c79402547939c33238c55a68946752"},
+ {nome:"FAD_-_re_gime_alimentaire_de_la_semaine.pdf",url:"/_blob/0ba43157076a3829ab5b6d0c1a4dd2f4"},
+ {nome:"Ripasso_Hopper_CICS_Psicofisica.pdf",url:"/_blob/a162f43e5a7e293de6b0ff7d981993bc"},
+ {nome:"Cloni_ripasso.pdf",url:"/_blob/6946178fb42a70342b4f271073ded2c0"}
+];
+$("pdf").innerHTML=PDF_FILES.map(f=>`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a></li>`).join("");
 
-  $('salva').addEventListener('click', async () => {
-    const titolo = $('r-titolo').value.trim();
-    if (!titolo) { $('msg').textContent = 'Scrivi almeno il titolo.'; return; }
-    if (!db) { $('msg').textContent = 'Non posso salvare da questa vista.'; return; }
-    let fotoId = null;
-    const f = $('r-foto').files[0];
-    if (f && assets) {
-      try { fotoId = (await assets.upload(f)).id; }
-      catch (e) { $('msg').textContent = 'Foto non caricata: salvo la ricetta senza foto.'; }
-    }
-    try {
-      await db.collection('ricette').add({
-        titolo, ingredienti: $('r-ing').value, procedimento: $('r-proc').value,
-        fotoId, creato: Date.now()
-      });
-      ['r-titolo', 'r-ing', 'r-proc'].forEach(id => $(id).value = '');
-      $('r-foto').value = '';
-      $('msg').textContent = 'Ricetta salvata.';
-      await caricaRicette();
-    } catch (e) {
-      $('msg').textContent = 'Salvataggio non riuscito.';
-    }
-  });
+const opts=Z.map((z,i)=>`<option value="${i}">${z[0]}</option>`).join("");
+$("oz").innerHTML=opts;$("fs").innerHTML='<option value="-1">Tutti i segni</option>'+opts;
+$("zgrid").innerHTML=Z.map(z=>`<div class="card"><div class="k">${z[1]}</div><h3>${z[0]}</h3><div class="small">${z[2]} - ${z[3]}</div>${lo([z[4],z[5]])}</div>`).join("");
 
-  // Sezione Luce & Ombra
-  const Z=[["Ariete","牡羊座","21 mar - 19 apr","Fuoco","coraggio","impulsività"],["Toro","牡牛座","20 apr - 20 mag","Terra","costanza","ostinazione"],["Gemelli","双子座","21 mag - 20 giu","Aria","curiosità","dispersione"],["Cancro","蟹座","21 giu - 22 lug","Acqua","protezione","chiusura"],["Leone","獅子座","23 lug - 22 ago","Fuoco","generosità","orgoglio"],["Vergine","乙女座","23 ago - 22 set","Terra","cura","critica"],["Bilancia","天秤座","23 set - 22 ott","Aria","armonia","indecisione"],["Scorpione","蠍座","23 ott - 21 nov","Acqua","profondità","controllo"],["Sagittario","射手座","22 nov - 21 dic","Fuoco","libertà","eccesso"],["Capricorno","山羊座","22 dic - 19 gen","Terra","disciplina","rigidità"],["Acquario","水瓶座","20 gen - 18 feb","Aria","visione","distacco"],["Pesci","魚座","19 feb - 20 mar","Acqua","empatia","evasione"]];
-  const EL={Fuoco:"L’energia è alta: sceglila bene.",Terra:"Procedi con calma e metodo: i passi concreti ripagano.",Aria:"Parla, scrivi, confrontati: le idee si chiariscono dicendole.",Acqua:"Ascolta ciò che senti prima di decidere."};
-  const NUM={1:["iniziativa, indipendenza","egoismo, impazienza"],2:["ascolto, equilibrio","dipendenza, indecisione"],3:["creatività, parola","dispersione, superficialità"],4:["struttura, basi solide","rigidità, chiusura"],5:["cambiamento, libertà","instabilità, eccessi"],6:["cura, armonia","controllo, perfezionismo"],7:["ricerca interiore, silenzio","isolamento, diffidenza"],8:["potere personale, autonomia","ossessione per il controllo"],9:["compimento, compassione","distacco, rimpianti"],11:["intuizione, ispirazione","ipersensibilità, ansia"],22:["costruire una visione concreta","pressione, perfezionismo"],33:["servizio, guida","sacrificio di sé"]};
-  const LU=["Un piccolo gesto costante vale più di uno slancio grande.","Ciò che si chiude oggi libera spazio per domani.","Non ti serve la certezza: ti serve il prossimo passo.","Prenditi cura di te come faresti con qualcuno a cui tieni.","Un confine chiaro è una forma di gentilezza."];
-  const OM=["Ciò che eviti oggi tornerà a bussare: guardalo in faccia.","La stanchezza può essere un segnale o una scusa: impara a distinguerla.","Non confondere la calma con l’immobilità.","Un vecchio schema prova a riprendersi la scena: riconoscilo.","Qualcosa che trattieni chiede di essere detto."];
-  const GU=[["Tamas","pesantezza e pausa: rallenta, ordina, riposa."],["Rajas","movimento e desiderio: agisci, ma scegli dove."],["Sattva","chiarezza ed equilibrio: giornata per vedere bene."]];
-  const CH=[["Muladhara","Radice","#c1121f","sicurezza, corpo, terra","stabilità","paura, inerzia"],["Svadhisthana","Sacrale","#e8731a","piacere, creatività, emozioni","flusso","dipendenze, senso di colpa"],["Manipura","Plesso solare","#e6c229","volontà, potere personale","determinazione","controllo, rabbia"],["Anahata","Cuore","#2f9e57","amore, compassione","apertura","chiusura, attaccamento"],["Vishuddha","Gola","#3aa0d8","espressione, verità","voce autentica","silenzio, menzogna"],["Ajna","Terzo occhio","#4b3fb5","intuizione, visione","chiarezza","illusione, confusione"],["Sahasrara","Corona","#a678d8","spirito, unità","connessione","distacco dalla realtà"]];
-  const digs=n=>String(n).split("").reduce((a,b)=>a+ +b,0);
-  const red=(n,m=true)=>{while(n>9&&!(m&&(n==11||n==22||n==33)))n=digs(n);return n};
-  const nameVal=s=>{let t=0;for(const c of s.normalize("NFD").toLowerCase().replace(/[^a-z]/g,""))t+=(c.charCodeAt(0)-97)%9+1;return t};
-  const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
-  const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const lo=a=>`<p><span class="tag l">Luce</span>${a[0]}</p><p><span class="tag o">Ombra</span>${a[1]}</p>`;
-  let mine=[];
-  try{mine=JSON.parse(localStorage.getItem("lo_frasi")||"[]")}catch(e){}
-  const save=()=>{try{localStorage.setItem("lo_frasi",JSON.stringify(mine))}catch(e){}};
+function oro(){const i=+$("oz").value,z=Z[i],d=new Date(),key=d.toISOString().slice(0,10)+z[0];
+ const pick=(b,k)=>{const p=b.concat(mine.filter(f=>(f.s==-1||f.s==i)&&(f.k||"l")==k).map(f=>f.t));return p[hash(key+k)%p.length]};
+ const g=GU[hash(key+"g")%3],n=red(digs(d.getDate())+digs(d.getMonth()+1)+digs(d.getFullYear()),false);
+ $("oout").innerHTML=`<h3>${z[1]} ${z[0]}</h3><div class="small">${d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}</div><p>${EL[z[3]]}</p>${lo([esc(pick(LU,"l")),esc(pick(OM,"o"))])}<p class="small"><b>Guna del giorno: ${g[0]}</b> - ${g[1]}<br>Numero del giorno <b>${n}</b>: ${NUM[n][0]}.</p>`}
+$("oz").onchange=oro;
 
-  const tabs=[["home","忍","Home"],["oroscopo","星","Oroscopo"],["segni","座","Segni"],["numeri","数","Numeri"],["carte","札","Carte"],["gioco","五","Sì/No"],["chakra","輪","Chakra"],["frasi","言","Frasi"],["dispense","巻","Dispense"],["blog","記","Blog"]];
-  $("nav").innerHTML=tabs.map(t=>`<button type="button" data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("");
-  let currentLOTab="home";
-  function showLO(){
-    document.querySelectorAll("#lo-view section").forEach(s=>s.classList.toggle("on",s.id==="lo-"+currentLOTab));
-    document.querySelectorAll("#lo-view nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===currentLOTab));
-  }
-  $("nav").onclick=e=>{const b=e.target.closest("button");if(b){currentLOTab=b.dataset.t;showLO();}};
+function num(){const v=$("dn").value,nm=$("nm").value.trim();let h="";
+ if(v){const c=red(digs(v.replace(/-/g,"")));h+=`<div class="card"><div class="big">${c}</div><h3>Cammino di vita</h3>${lo(NUM[c])}</div>`}
+ if(nm){const t=nameVal(nm),c=red(t);h+=`<div class="card"><div class="big">${c}</div><h3>Espressione (somma ${t})</h3>${lo(NUM[c])}</div>`}
+ $("nout").innerHTML=h||'<p class="small">Inserisci data e nome per calcolare i tuoi numeri.</p>'}
+$("dn").oninput=num;$("nm").oninput=num;
 
-  const opts=Z.map((z,i)=>`<option value="${i}">${z[0]}</option>`).join("");
-  $("oz").innerHTML=opts;$("fs").innerHTML='<option value="-1">Tutti i segni</option>'+opts;
-  $("zgrid").innerHTML=Z.map(z=>`<div class="card"><div class="k">${z[1]}</div><h3>${z[0]}</h3><div class="small">${z[2]} - ${z[3]}</div>${lo([z[4],z[5]])}</div>`).join("");
+const AC=["#d1141f","#e8731a","#e6c229","#2f9e57","#3aa0d8","#6a5bd8","#a678d8","#c9a24a","#ece4d3"],KN=["","一","二","三","四","五","六","七","八","九"],NAMES=("|Nascita|Specchio|Sogno|Terra|Viaggio|Nutrimento|Abisso|Rabbia|Perdita|Primo Respiro|Legame|Mantra|Rimozione|Tempesta|Metta|Discesa|Volontà|Lutto|Scintilla|Dualità|Fantasia|Radice|Impermanenza|Perdono|Paura|Svezzamento|Distacco|Risveglio|Maschera|Voce|Corpo|Fuga|Cura|Meditazione|Confine|Resa|Seme|Proiezione|Canto|Tamas|Rajas|Sattva|Vuoto|Sovranità|Coscienza Integrata|Soglia|Incontro|Mandala|Muro|Ruota|Compassione|Mare Calmo|Coraggio|Nirvana|Aurora|Sangha|Racconto|Karma|Caduta|Armonia").split("|");
+const kj=n=>{const t=Math.floor(n/10),u=n%10;return(t>1?KN[t]:"")+(t?"十":"")+(u?KN[u]:"")};
+const pg=(k,R,r2)=>{const p=[],m=r2?2*k:k;for(let i=0;i<m;i++){const q=i*Math.PI*(r2?1:2)/k-Math.PI/2,x=r2&&i%2?r2:R;p.push((50+x*Math.cos(q)).toFixed(1)+","+(70+x*Math.sin(q)).toFixed(1))}return p.join(" ")};
+function cardSVG(n,up=true){const r=red(n,false),c=AC[r-1],nm=NAMES[n]||"";
+ const sh=r==1?`<circle cx="50" cy="70" r="15" fill="${c}"/>`:r==2?`<circle cx="50" cy="58" r="12" fill="${c}"/><circle cx="50" cy="84" r="12" fill="none" stroke="${c}" stroke-width="3"/>`:r==9?`<circle cx="50" cy="70" r="26" fill="none" stroke="${c}" stroke-width="3"/><circle cx="50" cy="70" r="17" fill="none" stroke="${c}" stroke-width="3"/><circle cx="50" cy="70" r="8" fill="${c}"/>`:`<polygon points="${pg(r,26,r==5||r==7?11:0)}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;
+ return `<svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="150" fill="#0f0f13"/><path d="M0 150L100 ${40+n%60}V150Z" fill="${c}" opacity=".13"/><rect x="3" y="3" width="94" height="144" fill="none" stroke="#ece4d3" stroke-width="2"/><rect x="7" y="7" width="86" height="136" fill="none" stroke="${c}" stroke-width=".8"/><g${up?"":' transform="rotate(180 50 75)"'}>${sh}<text x="50" y="25" text-anchor="middle" font-size="14" fill="#ece4d3" font-family="Dela Gothic One,Impact,sans-serif">${n}</text><text x="50" y="128" text-anchor="middle" font-size="16" fill="${c}" font-family="Dela Gothic One,Shippori Mincho,serif">${kj(n)}</text>${nm?`<text x="50" y="140" text-anchor="middle" font-size="${nm.length>12?4.6:6}" letter-spacing="${nm.length>12?.4:1}" fill="#ece4d3" font-family="Dela Gothic One,Impact,sans-serif">${nm.toUpperCase()}</text>`:""}<rect x="80" y="12" width="10" height="10" fill="#d1141f"/><text x="85" y="20" text-anchor="middle" font-size="8" fill="#ece4d3">影</text></g></svg>`}
+function carta(){const n=Math.round(+$("cn").value),nm=$("cname").value.trim();
+ if(!(n>=1&&n<=60)){$("cout").innerHTML='<p class="small">Inserisci un numero da 1 a 60.</p>';return}
+ const r=red(n,false);let h=`<div class="card"><div style="display:flex;gap:12px;align-items:flex-start"><div class="cv">${cardSVG(n)}</div><div><div class="big">${r}</div><h3>Carta ${n}${digs(n)==r?"":": "+digs(n)+", poi "+r}</h3>${lo(NUM[r])}`;
+ if(nm){const t=nameVal(nm),c=red(t,false);h+=`<p class="small">Nome “${esc(nm)}”: somma ${t}, riduzione <b>${c}</b> - ${NUM[c][0]}.</p>`}
+ $("cout").innerHTML=h+"</div></div></div>"}
+$("cn").oninput=carta;$("cname").oninput=carta;
+$("deck").innerHTML=Array.from({length:60},(_,i)=>`<div class="cv" data-n="${i+1}">${cardSVG(i+1)}</div>`).join("");
+$("deck").onclick=e=>{const c=e.target.closest(".cv");if(c){$("cn").value=c.dataset.n;$("cname").value=NAMES[c.dataset.n]||"";carta();$("cout").scrollIntoView({behavior:"smooth",block:"nearest"})}};
 
-  function oro(){const i=+$("oz").value,z=Z[i],d=new Date(),key=d.toISOString().slice(0,10)+z[0];
-    const pick=(b,k)=>{const p=b.concat(mine.filter(f=>(f.s==-1||f.s==i)&&(f.k||"l")==k).map(f=>f.t));return p[hash(key+k)%p.length]};
-    const g=GU[hash(key+"g")%3],n=red(digs(d.getDate())+digs(d.getMonth()+1)+digs(d.getFullYear()),false);
-    $("oout").innerHTML=`<h3>${z[1]} ${z[0]}</h3><div class="small">${d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}</div><p>${EL[z[3]]}</p>${lo([esc(pick(LU,"l")),esc(pick(OM,"o"))])}<p class="small"><b>Guna del giorno: ${g[0]}</b> - ${g[1]}<br>Numero del giorno <b>${n}</b>: ${NUM[n][0]}.</p>`}
-  $("oz").onchange=oro;
+$("chk").innerHTML=CH.map(c=>`<div class="card"><h3><span class="sw" style="background:${c[2]}"></span>${c[0]} - ${c[1]}</h3><p class="small">${c[3]}</p>${lo([c[4],c[5]])}</div>`).join("")
++`<div class="card"><h3>I tre Guna</h3><p><b>Tamas</b>: inerzia, peso, oscurità. <b>Rajas</b>: movimento, desiderio, passione. <b>Sattva</b>: chiarezza, armonia, luce. Ogni cosa li contiene tutti e tre: cambia solo la misura.</p></div>`
++`<div class="card"><h3>Via di mezzo</h3><p>Il buddismo parla di tre sigilli dell’esistenza: impermanenza (<i>anicca</i>), insoddisfazione (<i>dukkha</i>) e non-sé (<i>anatta</i>). Luce e ombra non si combattono: si tengono insieme, e il lavoro è non restare fermi in nessuna delle due.</p></div>`;
 
-  function num(){const v=$("dn").value,nm=$("nm").value.trim();let h="";
-    if(v){const c=red(digs(v.replace(/-/g,"")));h+=`<div class="card"><div class="big">${c}</div><h3>Cammino di vita</h3>${lo(NUM[c])}</div>`}
-    if(nm){const t=nameVal(nm),c=red(t);h+=`<div class="card"><div class="big">${c}</div><h3>Espressione (somma ${t})</h3>${lo(NUM[c])}</div>`}
-    $("nout").innerHTML=h||'<p class="small">Inserisci data e nome per calcolare i tuoi numeri.</p>'}
-  $("dn").oninput=num;$("nm").oninput=num;
+let gp=["Posizione 1","Posizione 2","Posizione 3","Posizione 4","Posizione 5"];
+try{gp=JSON.parse(localStorage.getItem("lo_pos")||"null")||gp}catch(e){}
+$("gr").innerHTML=gp.map((p,i)=>`<label>Carta ${i+1}</label><input class="gp" value="${esc(p)}"><div style="display:flex;gap:8px"><input class="gn" type="number" min="1" max="60" placeholder="N. 1-60"><select class="go"><option value="1">Dritta (sì)</option><option value="0">Rovesciata (no)</option></select></div>`).join("");
+function gcalc(){const P=[...document.querySelectorAll(".gp")],N=[...document.querySelectorAll(".gn")],O=[...document.querySelectorAll(".go")];
+ try{localStorage.setItem("lo_pos",JSON.stringify(P.map(x=>x.value)))}catch(e){}
+ let y=0,c=0,h="";
+ N.forEach((n,i)=>{const v=Math.round(+n.value);if(!(v>=1&&v<=60))return;c++;const up=O[i].value=="1",r=red(v,false);if(up)y++;
+  h+=`<div class="card" style="display:flex;gap:12px;align-items:flex-start"><div class="cv">${cardSVG(v,up)}</div><div><h3>${esc(P[i].value)} - ${up?"SÌ":"NO"}</h3><p class="small">Carta ${v}, riduzione ${r}${up?"":", rovesciata"}</p>${lo(NUM[r])}</div></div>`});
+ $("gout").innerHTML=c?`<div class="card"><div class="big">${y*2>c?"SÌ":y*2<c?"NO":"PARI"}</div><h3>${y} sì, ${c-y} no su ${c}</h3><p class="small">Regola base: vince la maggioranza.</p></div>`+h:'<p class="small">Inserisci almeno una carta.</p>'}
+$("gcalc").onclick=gcalc;
+$("grnd").onclick=()=>{const s=new Set();while(s.size<5)s.add(1+Math.floor(Math.random()*60));[...s].forEach((v,i)=>{document.querySelectorAll(".gn")[i].value=v;document.querySelectorAll(".go")[i].value=Math.random()<.5?"1":"0"});gcalc()};
+function lista(){$("flist").innerHTML=mine.length?mine.map((f,i)=>`<div class="card"><span class="tag ${f.k=="o"?"o":"l"}">${f.k=="o"?"Ombra":"Luce"}</span>${esc(f.t)}<div class="small">${f.s==-1?"Tutti i segni":Z[f.s][0]} - <a href="#frasi" data-d="${i}">elimina</a></div></div>`).join(""):'<p class="small">Nessuna frase ancora.</p>'}
+$("fadd").onclick=()=>{const t=$("ft").value.trim();if(!t)return;mine.push({t,s:+$("fs").value,k:$("fk").value});save();$("ft").value="";lista();oro()};
+$("flist").onclick=e=>{if(e.target.dataset.d!==undefined){e.preventDefault();mine.splice(+e.target.dataset.d,1);save();lista();oro()}};
 
-  const AC=["#d1141f","#e8731a","#e6c229","#2f9e57","#3aa0d8","#6a5bd8","#a678d8","#c9a24a","#ece4d3"],KN=["","一","二","三","四","五","六","七","八","九"],NAMES=("|Nascita|Specchio|Sogno|Terra|Viaggio|Nutrimento|Abisso|Rabbia|Perdita|Primo Respiro|Legame|Mantra|Rimozione|Tempesta|Metta|Discesa|Volontà|Lutto|Scintilla|Dualità|Fantasia|Radice|Impermanenza|Perdono|Paura|Svezzamento|Distacco|Risveglio|Maschera|Voce|Corpo|Fuga|Cura|Meditazione|Confine|Resa|Seme|Proiezione|Canto|Tamas|Rajas|Sattva|Vuoto|Sovranità|Coscienza Integrata|Soglia|Incontro|Mandala|Muro|Ruota|Compassione|Mare Calmo|Coraggio|Nirvana|Aurora|Sangha|Racconto|Karma|Caduta|Armonia").split("|");
-  const kj=n=>{const t=Math.floor(n/10),u=n%10;return(t>1?KN[t]:"")+(t?"十":"")+(u?KN[u]:"")};
-  const pg=(k,R,r2)=>{const p=[],m=r2?2*k:k;for(let i=0;i<m;i++){const q=i*Math.PI*(r2?1:2)/k-Math.PI/2,x=r2&&i%2?r2:R;p.push((50+x*Math.cos(q)).toFixed(1)+","+(70+x*Math.sin(q)).toFixed(1))}return p.join(" ")};
-  function cardSVG(n,up=true){const r=red(n,false),c=AC[r-1],nm=NAMES[n]||"";
-    const sh=r==1?`<circle cx="50" cy="70" r="15" fill="${c}"/>`:r==2?`<circle cx="50" cy="58" r="12" fill="${c}"/><circle cx="50" cy="84" r="12" fill="none" stroke="${c}" stroke-width="3"/>`:r==9?`<circle cx="50" cy="70" r="26" fill="none" stroke="${c}" stroke-width="3"/><circle cx="50" cy="70" r="17" fill="none" stroke="${c}" stroke-width="3"/><circle cx="50" cy="70" r="8" fill="${c}"/>`:`<polygon points="${pg(r,26,r==5||r==7?11:0)}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;
-    return `<svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="150" fill="#0f0f13"/><path d="M0 150L100 ${40+n%60}V150Z" fill="${c}" opacity=".13"/><rect x="3" y="3" width="94" height="144" fill="none" stroke="#ece4d3" stroke-width="2"/><rect x="7" y="7" width="86" height="136" fill="none" stroke="${c}" stroke-width=".8"/><g${up?"":' transform="rotate(180 50 75)"'}>${sh}<text x="50" y="25" text-anchor="middle" font-size="14" fill="#ece4d3" font-family="Dela Gothic One,Impact,sans-serif">${n}</text><text x="50" y="128" text-anchor="middle" font-size="16" fill="${c}" font-family="Dela Gothic One,Shippori Mincho,serif">${kj(n)}</text>${nm?`<text x="50" y="140" text-anchor="middle" font-size="${nm.length>12?4.6:6}" letter-spacing="${nm.length>12?.4:1}" fill="#ece4d3" font-family="Dela Gothic One,Impact,sans-serif">${nm.toUpperCase()}</text>`:""}<rect x="80" y="12" width="10" height="10" fill="#d1141f"/><text x="85" y="20" text-anchor="middle" font-size="8" fill="#ece4d3">影</text></g></svg>`}
-  function carta(){const n=Math.round(+$("cn").value),nm=$("cname").value.trim();
-    if(!(n>=1&&n<=60)){$("cout").innerHTML='<p class="small">Inserisci un numero da 1 a 60.</p>';return}
-    const r=red(n,false);let h=`<div class="card"><div style="display:flex;gap:12px;align-items:flex-start"><div class="cv">${cardSVG(n)}</div><div><div class="big">${r}</div><h3>Carta ${n}${digs(n)==r?"":": "+digs(n)+", poi "+r}</h3>${lo(NUM[r])}`;
-    if(nm){const t=nameVal(nm),c=red(t,false);h+=`<p class="small">Nome “${esc(nm)}”: somma ${t}, riduzione <b>${c}</b> - ${NUM[c][0]}.</p>`}
-    $("cout").innerHTML=h+"</div></div></div>"}
-  $("cn").oninput=carta;$("cname").oninput=carta;
-  $("deck").innerHTML=Array.from({length:60},(_,i)=>`<div class="cv" data-n="${i+1}">${cardSVG(i+1)}</div>`).join("");
-  $("deck").onclick=e=>{const c=e.target.closest(".cv");if(c){$("cn").value=c.dataset.n;$("cname").value=NAMES[c.dataset.n]||"";carta();$("cout").scrollIntoView({behavior:"smooth",block:"nearest"})}};
+const SHU='<svg class="shu"><use href="#sh"/></svg>';
+function home(){const k=new Date().toLocaleDateString("sv-SE"),n=1+hash(k+"c")%60,up=hash(k+"u")%2==0,r=red(n,false);
+ $("cdg").innerHTML=`<div style="display:flex;gap:12px;align-items:flex-start"><div class="cv">${cardSVG(n,up)}</div><div><h3>${n} - ${esc(NAMES[n])}</h3><p class="small">${up?"Dritta: sì":"Rovesciata: no"} - riduzione ${r}</p>${lo(NUM[r])}</div></div>`;
+ hk()}
+const R=document.documentElement;
+function setTh(t){R.dataset.theme=t;$("bt").textContent=t=="dark"?"日 Giorno":"月 Notte";try{localStorage.setItem("lo_theme",t)}catch(e){}}
+let th="dark";try{th=localStorage.getItem("lo_theme")||"dark"}catch(e){}
+setTh(th);$("bt").onclick=()=>setTh(R.dataset.theme=="dark"?"light":"dark");
+const DS=[{k:"一",t:"Numerologia: guida di base",d:"Tabella pitagorica, cammino di vita e significati dei numeri.",f:"numerologia_guida_base.pdf",h:()=>`<p>La numerologia dà un significato simbolico ai numeri, come spunto di riflessione. Non ha validazione scientifica.</p><h4>Tabella pitagorica</h4><p>1 A J S - 2 B K T - 3 C L U - 4 D M V - 5 E N W - 6 F O X - 7 G P Y - 8 H Q Z - 9 I R</p><h4>Cammino di vita</h4><p>Somma le cifre della data di nascita fino a una sola cifra (si fermano 11, 22 e 33). Esempio: 15/03/1990 = 28, poi 10, poi 1.</p><h4>I numeri</h4>`+[1,2,3,4,5,6,7,8,9,11,22,33].map(n=>`<p><b>${n}</b></p>${lo(NUM[n])}`).join("")},
+{k:"二",t:"Le carte 26 e 40",d:"Svezzamento e Tamas: numeri, lavoro e pratica.",f:"luce_ombra_numerologia_26_40.pdf",h:()=>`<h4>26 - Svezzamento (8)</h4><p>Il passaggio dal farsi nutrire al reggersi da sole. Cifre 2 e 6: legame e cura. Somma 8: autonomia e potere personale. Il nome vale 49, poi 13, poi 4.</p><h4>40 - Tamas (4)</h4><p>Tamas è il primo dei tre Guna: inerzia, peso, oscurità. Cifre 4 e 0: materia e vuoto. Il 40 è il tempo della prova e del passaggio. Il nome vale 9: un ciclo si chiude.</p><h4>Insieme</h4><p>26+40 = 66, poi 12, poi 3. Differenza 14, poi 5. Prima la base (4), poi l’autonomia (8), poi l’espressione (3).</p><h4>Il lavoro</h4><p>Tamas: procrastinazione, fatica, paura di cominciare. Svezzamento: dipendenza da un ruolo o dall’approvazione altrui. Il passo fuori da Tamas è un gesto piccolo e ripetibile.</p><h4>Pratica di 4 settimane</h4><p>1 Fondamenta: un gesto al giorno. 2 Struttura: tre priorità. 3 Svezzamento: sostituisci una dipendenza con un gesto autonomo. 4 Movimento: condividi qualcosa di tuo.</p>`}];
+$("dlist").innerHTML=DS.map((d,i)=>`<div class="card"><div class="k">${d.k}</div><h3>${SHU}${d.t}</h3><p class="small">${d.d}</p><button class="btn sm" type="button" data-r="${i}">Leggi</button></div>`).join("");
+$("dlist").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const d=DS[+b.dataset.r];
+ $("dread").innerHTML=`<div class="card"><h3>${SHU}${d.t}</h3>${d.h()}<button class="btn sm" type="button" id="dx">Chiudi</button></div>`;$("dx").onclick=()=>{$("dread").innerHTML=""};$("dread").scrollIntoView({behavior:"smooth",block:"start"})};
+const BLOG=[{d:"30 novembre 2026",t:"Perché Luce e Ombra",h:"光影 si legge kōei e si può tradurre “ombra chiara”: una luce che ha dentro un po’ di buio, o un buio che lascia passare la luce. Questo posto nasce da lì: carte, numeri e segni per guardare entrambe le parti di sé, senza sceglierne una."},{d:"30 novembre 2026",t:"Svezzamento e Tamas",h:"Una carta dice svezzamento: smettere di farsi nutrire per imparare a nutrirsi. L’altra dice Tamas: peso, inerzia, la fase buia prima del movimento. Messe vicine, raccontano un passaggio: prima ci si ferma e si costruisce una base, poi si diventa autonomi."}];
+$("blg").innerHTML=BLOG.map(b=>`<details class="card"><summary><b>${b.t}</b> <span class="small">${b.d}</span></summary><p>${b.h}</p></details>`).join("");
 
-  $("chk").innerHTML=CH.map(c=>`<div class="card"><h3><span class="sw" style="background:${c[2]}"></span>${c[0]} - ${c[1]}</h3><p class="small">${c[3]}</p>${lo([c[4],c[5]])}</div>`).join("")
-  +`<div class="card"><h3>I tre Guna</h3><p><b>Tamas</b>: inerzia, peso, oscurità. <b>Rajas</b>: movimento, desiderio, passione. <b>Sattva</b>: chiarezza, armonia, luce. Ogni cosa li contiene tutti e tre: cambia solo la misura.</p></div>`
-  +`<div class="card"><h3>Via di mezzo</h3><p>Il buddismo parla di tre sigilli dell’esistenza: impermanenza (<i>anicca</i>), insoddisfazione (<i>dukkha</i>) e non-sé (<i>anatta</i>). Luce e ombra non si combattono: si tengono insieme, e il lavoro è non restare fermi in nessuna delle due.</p></div>`;
-
-  let gp=["Posizione 1","Posizione 2","Posizione 3","Posizione 4","Posizione 5"];
-  try{gp=JSON.parse(localStorage.getItem("lo_pos")||"null")||gp}catch(e){}
-  $("gr").innerHTML=gp.map((p,i)=>`<label>Carta ${i+1}</label><input class="gp" value="${esc(p)}"><div style="display:flex;gap:8px"><input class="gn" type="number" min="1" max="60" placeholder="N. 1-60"><select class="go"><option value="1">Dritta (sì)</option><option value="0">Rovesciata (no)</option></select></div>`).join("");
-  function gcalc(){const P=[...document.querySelectorAll(".gp")],N=[...document.querySelectorAll(".gn")],O=[...document.querySelectorAll(".go")];
-    try{localStorage.setItem("lo_pos",JSON.stringify(P.map(x=>x.value)))}catch(e){}
-    let y=0,c=0,h="";
-    N.forEach((n,i)=>{const v=Math.round(+n.value);if(!(v>=1&&v<=60))return;c++;const up=O[i].value=="1",r=red(v,false);if(up)y++;
-      h+=`<div class="card" style="display:flex;gap:12px;align-items:flex-start"><div class="cv">${cardSVG(v,up)}</div><div><h3>${esc(P[i].value)} - ${up?"SÌ":"NO"}</h3><p class="small">Carta ${v}, riduzione ${r}${up?"":", rovesciata"}</p>${lo(NUM[r])}</div></div>`});
-    $("gout").innerHTML=c?`<div class="card"><div class="big">${y*2>c?"SÌ":y*2<c?"NO":"PARI"}</div><h3>${y} sì, ${c-y} no su ${c}</h3><p class="small">Regola base: vince la maggioranza.</p></div>`+h:'<p class="small">Inserisci almeno una carta.</p>'}
-  $("gcalc").onclick=gcalc;
-  $("grnd").onclick=()=>{const s=new Set();while(s.size<5)s.add(1+Math.floor(Math.random()*60));[...s].forEach((v,i)=>{document.querySelectorAll(".gn")[i].value=v;document.querySelectorAll(".go")[i].value=Math.random()<.5?"1":"0"});gcalc()};
-  function lista(){$("flist").innerHTML=mine.length?mine.map((f,i)=>`<div class="card"><span class="tag ${f.k=="o"?"o":"l"}">${f.k=="o"?"Ombra":"Luce"}</span>${esc(f.t)}<div class="small">${f.s==-1?"Tutti i segni":Z[f.s][0]} - <a href="#frasi" data-d="${i}">elimina</a></div></div>`).join(""):'<p class="small">Nessuna frase ancora.</p>'}
-  $("fadd").onclick=()=>{const t=$("ft").value.trim();if(!t)return;mine.push({t,s:+$("fs").value,k:$("fk").value});save();$("ft").value="";lista();oro()};
-  $("flist").onclick=e=>{if(e.target.dataset.d!==undefined){e.preventDefault();mine.splice(+e.target.dataset.d,1);save();lista();oro()}};
-
-  const SHU='<svg class="shu"><use href="#sh"/></svg>';
-  function home(){const k=new Date().toLocaleDateString("sv-SE"),n=1+hash(k+"c")%60,up=hash(k+"u")%2==0,r=red(n,false);
-    $("cdg").innerHTML=`<div style="display:flex;gap:12px;align-items:flex-start"><div class="cv">${cardSVG(n,up)}</div><div><h3>${n} - ${esc(NAMES[n])}</h3><p class="small">${up?"Dritta: sì":"Rovesciata: no"} - riduzione ${r}</p>${lo(NUM[r])}</div></div>`;
-    hk()}
-  function setTh(t){document.body.dataset.loTheme=t;$("bt").textContent=t=="dark"?"日 Giorno":"月 Notte";try{localStorage.setItem("lo_theme",t)}catch(e){}}
-  let th="dark";try{th=localStorage.getItem("lo_theme")||"dark"}catch(e){}
-  setTh(th);$("bt").onclick=()=>setTh(document.body.dataset.loTheme=="dark"?"light":"dark");
-  const DS=[{k:"一",t:"Numerologia: guida di base",d:"Tabella pitagorica, cammino di vita e significati dei numeri.",f:"numerologia_guida_base.pdf",h:()=>`<p>La numerologia dà un significato simbolico ai numeri, come spunto di riflessione. Non ha validazione scientifica.</p><h4>Tabella pitagorica</h4><p>1 A J S - 2 B K T - 3 C L U - 4 D M V - 5 E N W - 6 F O X - 7 G P Y - 8 H Q Z - 9 I R</p><h4>Cammino di vita</h4><p>Somma le cifre della data di nascita fino a una sola cifra (si fermano 11, 22 e 33). Esempio: 15/03/1990 = 28, poi 10, poi 1.</p><h4>I numeri</h4>`+[1,2,3,4,5,6,7,8,9,11,22,33].map(n=>`<p><b>${n}</b></p>${lo(NUM[n])}`).join("")},
-  {k:"二",t:"Le carte 26 e 40",d:"Svezzamento e Tamas: numeri, lavoro e pratica.",f:"luce_ombra_numerologia_26_40.pdf",h:()=>`<h4>26 - Svezzamento (8)</h4><p>Il passaggio dal farsi nutrire al reggersi da sole. Cifre 2 e 6: legame e cura. Somma 8: autonomia e potere personale. Il nome vale 49, poi 13, poi 4.</p><h4>40 - Tamas (4)</h4><p>Tamas è il primo dei tre Guna: inerzia, peso, oscurità. Cifre 4 e 0: materia e vuoto. Il 40 è il tempo della prova e del passaggio. Il nome vale 9: un ciclo si chiude.</p><h4>Insieme</h4><p>26+40 = 66, poi 12, poi 3. Differenza 14, poi 5. Prima la base (4), poi l’autonomia (8), poi l’espressione (3).</p><h4>Il lavoro</h4><p>Tamas: procrastinazione, fatica, paura di cominciare. Svezzamento: dipendenza da un ruolo o dall’approvazione altrui. Il passo fuori da Tamas è un gesto piccolo e ripetibile.</p><h4>Pratica di 4 settimane</h4><p>1 Fondamenta: un gesto al giorno. 2 Struttura: tre priorità. 3 Svezzamento: sostituisci una dipendenza con un gesto autonomo. 4 Movimento: condividi qualcosa di tuo.</p>`}];
-  $("dlist").innerHTML=DS.map((d,i)=>`<div class="card"><div class="k">${d.k}</div><h3>${SHU}${d.t}</h3><p class="small">${d.d}</p><button class="btn sm" type="button" data-r="${i}">Leggi</button></div>`).join("");
-  $("dlist").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const d=DS[+b.dataset.r];
-    $("dread").innerHTML=`<div class="card"><h3>${SHU}${d.t}</h3>${d.h()}<button class="btn sm" type="button" id="dx">Chiudi</button></div>`;$("dx").onclick=()=>{$("dread").innerHTML=""};$("dread").scrollIntoView({behavior:"smooth",block:"start"})};
-  const BLOG=[{d:"30 novembre 2026",t:"Perché Luce e Ombra",h:"光影 si legge kōei e si può tradurre “ombra chiara”: una luce che ha dentro un po’ di buio, o un buio che lascia passare la luce. Questo posto nasce da lì: carte, numeri e segni per guardare entrambe le parti di sé, senza sceglierne una."},{d:"30 novembre 2026",t:"Svezzamento e Tamas",h:"Una carta dice svezzamento: smettere di farsi nutrire per imparare a nutrirsi. L’altra dice Tamas: peso, inerzia, la fase buia prima del movimento. Messe vicine, raccontano un passaggio: prima ci si ferma e si costruisce una base, poi si diventa autonomi."}];
-  $("blg").innerHTML=BLOG.map(b=>`<details class="card"><summary><b>${b.t}</b> <span class="small">${b.d}</span></summary><p>${b.h}</p></details>`).join("");
-
-  const HAIKU=[["Luce sul tetto","l’ombra si fa più piccola","ma resta con me"],["Notte di vetro","un’ombra chiara respira","sotto la luna"],["Ombra gentile","non devi fuggire via","siediti qui accanto"],["Prima dell’alba","il buio è un mare calmo","che aspetta la riva"],["Foglia d’autunno","cade senza rimpianto","il vento la porta"],["Un passo piccolo","la montagna non si sposta","io sì, ogni giorno"],["Tamas pesante","il sasso non chiede nulla","poi rotola via"],["Lanterna accesa","nel vicolo stretto e scuro","il gatto la segue"],["Il loto si apre","dal fango senza vergogna","verso la luce"],["Silenzio al tempio","una campana lontana","il respiro torna"],["Spada nel fodero","la forza più silenziosa","è saper restare"],["Pioggia sui coppi","ogni goccia è una lezione","passa e rimane"],["Ombra sul muro","somiglia a una mia parte","che non ho salutato"],["Luna di novembre","il sentiero è scuro e chiaro","lo cammino adesso"],["Carta rovesciata","dice no con gentilezza","e poi mi guarda"],["Svezzamento","il mondo arriva a grandi passi","ho fame di me"],["Nebbia al mattino","non vedo la strada intera","ma il passo sì"],["Rami di ciliegio","fiorire dura un istante","basta per sempre"],["Ninja nel buio","non si nasconde dall’ombra","ne impara il passo"],["Mare d’inverno","dentro ogni onda un ritorno","dentro me un respiro"],["Stanco corvo nero","posa le ali sul ramo","il cielo può attendere"],["Incenso sottile","disegna un filo di luce","poi sale e si scioglie"],["Ciò che trattengo","pesa più di una montagna","lo poso, respiro"],["Stelle sul tetto","non chiedono di essere","vicine o lontane"],["Specchio d’acqua scura","mi restituisce il volto","senza maschera"],["Porta socchiusa","metà luce metà ombra","entro nel mezzo"],["Gatto sul davanzale","il sole gli scalda l’ombra","la notte lo aspetta"],["Giorno che finisce","ringrazio ciò che è stato","e lascio la luce"]];
-  function hk(){const d=new Date(),g=Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5);$("hk").innerHTML=HAIKU[g%HAIKU.length].map(l=>`<span style="display:block">${l}</span>`).join("")}
-  oro();num();carta();lista();home();showLO();
+const HAIKU=[["Luce sul tetto","l’ombra si fa più piccola","ma resta con me"],["Notte di vetro","un’ombra chiara respira","sotto la luna"],["Ombra gentile","non devi fuggire via","siediti qui accanto"],["Prima dell’alba","il buio è un mare calmo","che aspetta la riva"],["Foglia d’autunno","cade senza rimpianto","il vento la porta"],["Un passo piccolo","la montagna non si sposta","io sì, ogni giorno"],["Tamas pesante","il sasso non chiede nulla","poi rotola via"],["Lanterna accesa","nel vicolo stretto e scuro","il gatto la segue"],["Il loto si apre","dal fango senza vergogna","verso la luce"],["Silenzio al tempio","una campana lontana","il respiro torna"],["Spada nel fodero","la forza più silenziosa","è saper restare"],["Pioggia sui coppi","ogni goccia è una lezione","passa e rimane"],["Ombra sul muro","somiglia a una mia parte","che non ho salutato"],["Luna di novembre","il sentiero è scuro e chiaro","lo cammino adesso"],["Carta rovesciata","dice no con gentilezza","e poi mi guarda"],["Svezzamento","il mondo arriva a grandi passi","ho fame di me"],["Nebbia al mattino","non vedo la strada intera","ma il passo sì"],["Rami di ciliegio","fiorire dura un istante","basta per sempre"],["Ninja nel buio","non si nasconde dall’ombra","ne impara il passo"],["Mare d’inverno","dentro ogni onda un ritorno","dentro me un respiro"],["Stanco corvo nero","posa le ali sul ramo","il cielo può attendere"],["Incenso sottile","disegna un filo di luce","poi sale e si scioglie"],["Ciò che trattengo","pesa più di una montagna","lo poso, respiro"],["Stelle sul tetto","non chiedono di essere","vicine o lontane"],["Specchio d’acqua scura","mi restituisce il volto","senza maschera"],["Porta socchiusa","metà luce metà ombra","entro nel mezzo"],["Gatto sul davanzale","il sole gli scalda l’ombra","la notte lo aspetta"],["Giorno che finisce","ringrazio ciò che è stato","e lascio la luce"]];
+function hk(){const d=new Date(),g=Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5);$("hk").innerHTML=HAIKU[g%HAIKU.length].map(l=>`<span style="display:block">${l}</span>`).join("")}
+oro();num();carta();lista();home();show();
 </script>
 </body>
 </html>
