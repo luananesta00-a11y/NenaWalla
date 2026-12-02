@@ -7,26 +7,29 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@400;700&display=swap">
 <style>
 :root,:root[data-theme="dark"]{--bg:#0a0a0c;--fg:#ece4d3;--card:#131317;--red:#d1141f;--hot:#ff4d58;--gold:#c9a24a;--line:#3a3a44;--tape:rgba(236,228,211,.16);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background-color:var(--bg);background-image:radial-gradient(rgba(236,228,211,.05) 1px,transparent 1px);background-size:5px 5px;color:var(--fg);font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;line-height:1.6}
-main{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+main{max-width:740px;margin:0 auto;padding:16px 16px 40px}
 .hero{display:flex;gap:14px;align-items:center;margin:6px 0 16px}
 .dg,h1,.k,.big,.card h3,.tag,nav b{font-family:"Dela Gothic One",Impact,"Arial Black",sans-serif;font-weight:400}
 .vk{writing-mode:vertical-rl;font-size:58px;line-height:1;color:var(--red);letter-spacing:4px;font-family:"Dela Gothic One",Impact,sans-serif}
 h1{font-size:34px;line-height:1.05;margin:0;text-transform:uppercase;text-shadow:3px 3px 0 var(--red)}
 .sub{margin:8px 0 0;font-size:12px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-nav button{background:var(--card);color:var(--fg);border:2px solid var(--fg);padding:6px 11px;font:inherit;font-size:14px;cursor:pointer;transform:rotate(-1deg);box-shadow:3px 3px 0 var(--line)}
+nav button{background:var(--card);color:var(--fg);border:2px solid var(--fg);padding:6px 11px;font:inherit;font-size:14px;cursor:pointer;transform:rotate(-1deg);box-shadow:3px 3px 0 var(--line);transition:transform .2s,background .2s}
 nav button:nth-child(even){transform:rotate(1deg)}
 nav b{color:var(--hot);margin-right:5px}
 nav button.on{background:var(--red);border-color:var(--red);color:#f6f0e4;box-shadow:3px 3px 0 var(--fg)}
 nav button.on b{color:#f6f0e4}
 nav button.paaas-btn{border-color:var(--gold);color:var(--gold)}
 nav button.paaas-btn b{color:var(--gold)}
-section{display:none}section.on{display:block}
+section{display:none}section.on{display:block;animation:secFade .45s ease}
+@keyframes secFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
 .card{position:relative;background:var(--card);border:2px solid var(--fg);padding:16px 14px 12px;margin:20px 0;box-shadow:5px 5px 0 var(--red)}
 .card::before{content:"";position:absolute;top:-11px;left:18px;width:64px;height:18px;background:var(--tape);transform:rotate(-3deg)}
-.card h3{margin:0 0 4px;font-size:18px;color:var(--gold)}
+.card h3{margin:0 0 6px;font-size:18px;color:var(--gold)}
+.card h4{margin:12px 0 2px;color:var(--gold);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:2px 14px}
 .k{font-size:30px;color:var(--hot);line-height:1.1}
 .big{font-size:44px;color:var(--hot);line-height:1}
@@ -35,7 +38,9 @@ section{display:none}section.on{display:block}
 .sw{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1px solid var(--fg)}
 input,select,textarea{width:100%;box-sizing:border-box;background:var(--bg);color:var(--fg);border:2px solid var(--line);padding:8px;font:inherit;margin:4px 0 10px;border-radius:0}
 label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
-.btn{background:var(--red);color:#f6f0e4;border:2px solid var(--fg);padding:8px 16px;font:inherit;cursor:pointer;box-shadow:3px 3px 0 var(--fg)}
+.btn{display:inline-block;background:var(--red);color:#f6f0e4;border:2px solid var(--fg);padding:8px 16px;font:inherit;cursor:pointer;box-shadow:3px 3px 0 var(--fg);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--fg)}
+.btn.alt{background:var(--card);color:var(--fg)}
 .small{font-size:13px;opacity:.78}
 a{color:var(--hot)}
 p{margin:6px 0}
@@ -44,19 +49,32 @@ p{margin:6px 0}
 .tools{display:flex;gap:8px;margin:-6px 0 16px;flex-wrap:wrap}.sm{padding:4px 10px;font-size:13px}
 .shu{width:14px;height:14px;fill:var(--hot);vertical-align:-2px;margin-right:6px}
 summary{cursor:pointer}
-.card h4{margin:12px 0 2px;color:var(--gold);font-size:15px}
 
-/* Vista P.A.A.A.S. con Ninja e PDF/Dispense */
-#paaas-modal{display:none;position:fixed;inset:0;z-index:30;overflow:auto;background:var(--bg);color:var(--fg);padding:18px 16px 48px}
-#paaas-modal.open{display:block}
+/* Effetto scorrimento sfumato (Scroll Fade) */
+.fade-scroll{opacity:0;transform:translateY(22px);filter:blur(2px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1),filter .75s ease;will-change:opacity,transform,filter}
+.fade-scroll.in-view{opacity:1;transform:translateY(0);filter:blur(0)}
+
+/* Vista P.A.A.A.S. con Ninja, PDF e Multimedia/Libro */
+#paaas-modal{display:none;position:fixed;inset:0;z-index:30;overflow-y:auto;scroll-behavior:smooth;background:var(--bg);background-image:radial-gradient(rgba(236,228,211,.05) 1px,transparent 1px);background-size:5px 5px;color:var(--fg);padding:18px 16px 64px;opacity:0;transition:opacity .4s ease}
+#paaas-modal.open{display:block;opacity:1}
 .paaas-wrap{max-width:760px;margin:0 auto}
-.paaas-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.paaas-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .paaas-gate{text-align:center}
 #esito{min-height:1.4em;margin-top:10px;font-weight:700;color:var(--gold)}
 #ladro{display:none;position:fixed;width:48px;height:48px;pointer-events:none;transform:translate(-50%,-50%);font-size:40px;line-height:48px;text-align:center;z-index:40}
 #ladro.on{display:block}
 #paaas-modal ul{margin:6px 0 0;padding-left:20px}
-#paaas-modal article{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+
+.book-grid{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:start;margin-top:10px}
+@media(max-width:540px){.book-grid{grid-template-columns:1fr}}
+.book-cover{width:100%;max-width:160px;border:2px solid var(--fg);box-shadow:4px 4px 0 var(--red);display:block}
+.media-banner{width:100%;height:170px;object-fit:cover;border:1px solid var(--line);margin:8px 0;opacity:.88}
+.quote-box{border-left:3px solid var(--red);padding-left:12px;margin:12px 0;font-style:italic;opacity:.92}
+.social-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.social-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;background:var(--bg);border:2px solid var(--gold);color:var(--fg);text-decoration:none;font-size:13px;box-shadow:3px 3px 0 var(--line);transition:transform .15s,border-color .15s}
+.social-pill:hover{transform:translate(-1px,-1px);border-color:var(--hot);color:var(--hot)}
+.canva-box{position:relative;width:100%;height:0;padding-top:100%;box-shadow:0 2px 8px 0 rgba(63,69,81,.16);margin:1.2em 0 .8em;overflow:hidden;border-radius:8px;will-change:transform}
+.canva-box iframe{position:absolute;width:100%;height:100%;top:0;left:0;border:none;padding:0;margin:0}
 </style>
 </head>
 <body>
@@ -66,11 +84,11 @@ summary{cursor:pointer}
 <nav id="nav"></nav>
 <div class="tools">
   <button class="btn sm" id="bt" type="button">日 Giorno</button>
-  <button class="btn sm" id="open-paaas-tool" type="button">🥷 P.A.A.A.S. &amp; PDF</button>
+  <button class="btn sm" id="open-paaas-tool" type="button">🥷 P.A.A.A.S. · Multimedia &amp; PDF</button>
 </div>
 
 <section id="home">
- <div class="card"><h3><svg class="shu"><use href="#sh"/></svg>光影, l’ombra chiara</h3><p>Luce e ombra che si tengono insieme: un posto per leggere carte, numeri e segni senza dover scegliere tra buio e luce.</p></div>
+ <div class="card"><h3><svg class="shu"><use href="#sh"/></svg>光影, l’ombra chiara</h3><p>Luce e ombra che si tengono insieme: un posto per leggere carte, numeri e segni senza dover scegliere tra buio e luce.</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="btn sm" href="#blog">Vai al blog</a> <a class="btn sm alt" href="#carte">🃏 Pagina Tarocchi</a> <button class="btn sm alt" id="open-paaas-home" type="button">🥷 P.A.A.A.S.</button></p></div>
  <div class="card"><h3><svg class="shu"><use href="#sh"/></svg>Carta del giorno</h3><div id="cdg"></div></div>
  <div class="card"><h3><svg class="shu"><use href="#sh"/></svg>Haiku del giorno</h3><div id="hk" style="font-style:italic;font-size:1.05em"></div></div>
 </section>
@@ -87,7 +105,7 @@ summary{cursor:pointer}
  <div class="card"><h3>Il mazzo (1-60)</h3><p class="small">Tocca una carta per leggerla. I nomi sono di fantasia, ispirati ai temi del mazzo: non sono quelli ufficiali del libro.</p><div class="deck" id="deck"></div></div>
 </section>
 
-<section id="gioco"><div class="card"><h3>Cinque carte: sì o no</h3><p class="small">Una carta dritta vale sì, una rovesciata vale no. Inserisci le carte uscite oppure estrai a caso. I nomi delle cinque posizioni si possono modificare e restano salvati su questo dispositivo.</p><div id="gr"></div><button class="btn" id="gcalc" type="button">Calcola</button> <button class="btn" id="grnd" type="button" style="background:var(--card)">Estrai a caso</button></div><div id="gout"></div></section>
+<section id="gioco"><div class="card"><h3>Cinque carte: sì o no</h3><p class="small">Una carta dritta vale sì, una rovesciata vale no. Inserisci le carte uscite oppure estrai a caso. I nomi delle cinque posizioni si possono modificare e restano salvati su questo dispositivo.</p><div id="gr"></div><button class="btn" id="gcalc" type="button">Calcola</button> <button class="btn alt" id="grnd" type="button">Estrai a caso</button></div><div id="gout"></div></section>
 <section id="chakra"><div id="chk"></div></section>
 
 <section id="frasi">
@@ -102,9 +120,18 @@ summary{cursor:pointer}
 
 <section id="blog">
  <div class="card">
-  <h3>P.A.A.A.S. · Archivio &amp; PDF</h3>
-  <p class="small">Apri la sezione P.A.A.A.S. con il ninja, l’indovinello e i PDF/dispense collegate.</p>
-  <button class="btn sm" id="open-paaas-blog" type="button">🥷 Apri P.A.A.A.S.</button>
+  <h3>P.A.A.A.S. · Blog, Tarocchi &amp; Anteprima Libro</h3>
+  <p class="small">Passa direttamente alla pagina dei tarocchi/carte, apri P.A.A.A.S. con i PDF e i social, oppure sfoglia l’anteprima interattiva del libro.</p>
+  <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+   <a class="btn sm" href="#carte">🃏 Pagina Tarocchi</a>
+   <button class="btn sm alt" id="open-paaas-blog" type="button">🥷 Apri P.A.A.A.S.</button>
+  </p>
+  <div class="canva-box">
+   <iframe loading="lazy" src="https://www.canva.com/design/DAHcmVyLWOk/IeExMx0h9eqQ_jDLXXtySQ/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+  </div>
+  <p class="small">
+   <a href="https://www.canva.com/design/DAHcmVyLWOk/IeExMx0h9eqQ_jDLXXtySQ/view?utm_content=DAHcmVyLWOk&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener">Sito web anteprima libro</a> di 6jkwbm5pzp
+  </p>
  </div>
  <div id="blg"></div>
 </section>
@@ -113,15 +140,18 @@ summary{cursor:pointer}
 <p class="small" style="text-align:center">© 2026 Luce &amp; Ombra. Tutti i diritti riservati. Progetto non ufficiale: non è affiliato a Davide Americo, Andrea Tomassini o Armenia, autori ed editore dell’oracolo Luce &amp; Ombra. I nomi delle carte sono di fantasia.</p>
 </main>
 
-<!-- FINESTRA / SEZIONE P.A.A.A.S. CON NINJA, INDOVINELLO E PDF/DISPENSE -->
+<!-- FINESTRA / SEZIONE P.A.A.A.S. CON NINJA, MULTIMEDIA, LIBRO, SOCIAL E PDF -->
 <div id="paaas-modal" role="dialog" aria-modal="true" aria-labelledby="paaas-title">
  <div class="paaas-wrap">
   <div class="paaas-top">
    <div>
-    <h2 id="paaas-title" style="margin:0;color:var(--gold)">P.A.A.A.S.</h2>
-    <p class="small" style="margin:0">Materiale raccolto, PDF e dispense collegate</p>
+    <h2 id="paaas-title" style="margin:0;color:var(--gold);font-family:'Dela Gothic One',sans-serif;font-weight:400">P.A.A.A.S. · PASS</h2>
+    <p class="small" style="margin:0">Archivio, Multimedia, Libro &amp; Dispense</p>
    </div>
-   <button class="btn sm" id="close-paaas" type="button">← Torna a Luce &amp; Ombra</button>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn sm alt" id="paaas-to-tarot" type="button">🃏 Pagina Tarocchi</button>
+    <button class="btn sm" id="close-paaas" type="button">← Torna a Luce &amp; Ombra</button>
+   </div>
   </div>
 
   <div class="card paaas-gate">
@@ -133,19 +163,60 @@ summary{cursor:pointer}
   </div>
 
   <div id="materiale" hidden>
-   <div class="card">
+   <div class="card fade-scroll">
+    <span class="tag o">Libro &amp; Ricerca</span>
+    <h3 style="margin-top:6px">Oltre il Dolore — Progetto Sociologico &amp; Multimediale</h3>
+    <p class="small"><em>«Non è una storia di caduta, è una cronaca dall'inferno.»</em> — Un romanzo di <strong>Jane Doe</strong></p>
+    <div class="book-grid">
+     <img src="https://images.pexels.com/photos/4095527/pexels-photo-4095527.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Oltre il Dolore" class="book-cover" loading="lazy">
+     <div>
+      <p><em>«Oltre il Dolore»</em> racconta la discesa e la lotta di una giovane donna di ventidue anni tra dipendenze, relazioni tossiche e un sistema sociale che volta le spalle ai più vulnerabili.</p>
+      <p class="small">Un percorso attraverso sociologia della devianza, esclusione sociale, istituzioni totali e le falle del sistema di protezione sociale e giuridico.</p>
+      <p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+       <a href="#libro-dettaglio" class="btn sm" id="toggle-libro">Leggi prologo e scheda libro</a>
+       <a href="https://www.canva.com/design/DAHcmVyLWOk/IeExMx0h9eqQ_jDLXXtySQ/view?utm_content=DAHcmVyLWOk&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener" class="btn sm alt">Sito web anteprima libro</a>
+      </p>
+     </div>
+    </div>
+
+    <div id="libro-dettaglio" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+     <h4>Prologo — Negli angoli più bui</h4>
+     <div class="quote-box">
+      <p>«Inutile che mi spiegate la vita, non siete "quelli come me". Voi vivete alla luce del sole, io ho imparato a leggere nel buio. Parigi è stata solo una parentesi di finto lusso su una vita che puzzava già di bruciato...»</p>
+      <p>«Questa rabbia è la mia unica pelle. Non la regalo a nessuno, non la spiego a nessuno. Ma negli angoli più bui, dove la dignità si scambia con una dose o con un sorso di oblio, io ho visto la verità che voi ignorate.»</p>
+     </div>
+     <h4>Temi chiave</h4>
+     <p class="small">• <strong>Dipendenze e Salute Mentale:</strong> comorbidità e tempi d'attesa nei servizi territoriali.<br>
+     • <strong>Violenza di Genere e Porosità Digitale:</strong> il telefono e i social media come veicoli di controllo e re-traumatizzazione.<br>
+     • <strong>Aspetti Giuridici:</strong> TSO, Legge 328/2000, D.P.R. 309/90 e tutela dei soggetti fragili.</p>
+    </div>
+   </div>
+
+   <div class="card fade-scroll">
+    <span class="tag l">Multimedia &amp; Contatti</span>
+    <h3 style="margin-top:6px">Multimedia, Social &amp; Contatti Diretti</h3>
+    <img src="https://images.pexels.com/photos/8088490/pexels-photo-8088490.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Multimedia e isolamento digitale" class="media-banner" loading="lazy">
+    <p>Nel progetto multimediale, i dispositivi digitali e i social network vengono esplorati come spazi di iperconnessione, espressione personale e narrazione contemporanea.</p>
+    <div class="social-links">
+     <a class="social-pill" href="https://www.instagram.com/onthin.ice" target="_blank" rel="noopener">📸 Instagram · @onthin.ice</a>
+     <a class="social-pill" href="https://www.instagram.com/lucfz_er" target="_blank" rel="noopener">📸 Instagram · @lucfz_er</a>
+     <a class="social-pill" href="mailto:l.ness222@icloud.com">✉️ Email · l.ness222@icloud.com</a>
+    </div>
+   </div>
+
+   <div class="card fade-scroll">
     <h3>PDF &amp; Dispense collegate</h3>
     <p class="small">Apri o scarica i file collegati</p>
     <ul id="pdf"></ul>
    </div>
 
-   <div class="card">
+   <div class="card fade-scroll">
     <h3>Informatica · CICS, primo anno</h3>
     <p class="small"><a href="/_blob/8f337426f4d0298e241e04eb5554708a" target="_blank" rel="noopener">Dispensa_CICS_Anno_1_1.pdf</a> · 42 pagine</p>
     <p>Manuale su mainframe, COBOL e CICS, con un solo esempio guida: la transazione SALD. Sei capitoli: CICS e task, pseudo-conversazionalità e COMMAREA, LINK/XCTL/RETURN, mappe BMS, il programma SALD001, gli strumenti CEDA, CEMT, CECI e CEDF. In fondo glossario ed errori tipici.</p>
    </div>
 
-   <div class="card">
+   <div class="card fade-scroll">
     <h3>Ripassi</h3>
     <p class="small">
      <a href="/_blob/a162f43e5a7e293de6b0ff7d981993bc" target="_blank" rel="noopener">Ripasso_Hopper_CICS_Psicofisica.pdf</a> ·
@@ -159,7 +230,7 @@ summary{cursor:pointer}
     <p>Definizione in biologia e informatica, esempi (gemelli, Dolly, git clone), pro e contro.</p>
    </div>
 
-   <div class="card">
+   <div class="card fade-scroll">
     <h3>Francese · Corpo umano &amp; Alimentazione</h3>
     <p class="small">
      <a href="/_blob/d1c79402547939c33238c55a68946752" target="_blank" rel="noopener">fad_franc_ais_corps_humain.pdf</a> ·
@@ -168,7 +239,7 @@ summary{cursor:pointer}
     <p>Corpo umano (pagine 16-26: pelle, ossa, muscoli lisci e striati, cuore, aritmie, apparati respiratorio, digerente, circolatorio e nervoso, pasto equilibrato) e piano alimentare settimanale.</p>
    </div>
 
-   <div class="card">
+   <div class="card fade-scroll">
     <h3>Volantino · Gift Cross</h3>
     <p class="small"><a href="/_blob/38195ab2ce57ab66f8af62fb97cad2a1" target="_blank" rel="noopener">Volantino_Gift_Cross.pdf</a></p>
     <p>Raccolta di giochi e peluche per i bambini che passeranno le feste senza famiglia, senza casa, senza pace. Punti di raccolta del comune e biblioteche <strong>entro il 23 dicembre</strong>.</p>
@@ -198,12 +269,13 @@ let mine=[];
 try{mine=JSON.parse(localStorage.getItem("lo_frasi")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("lo_frasi",JSON.stringify(mine))}catch(e){}};
 
-const tabs=[["home","忍","Home"],["oroscopo","星","Oroscopo"],["segni","座","Segni"],["numeri","数","Numeri"],["carte","札","Carte"],["gioco","五","Sì/No"],["paaas","🥷","P.A.A.A.S."],["chakra","輪","Chakra"],["frasi","言","Frasi"],["dispense","巻","Dispense"],["blog","記","Blog"]];
+const tabs=[["home","忍","Home"],["oroscopo","星","Oroscopo"],["segni","座","Segni"],["numeri","数","Numeri"],["carte","札","Tarocchi"],["gioco","五","Sì/No"],["paaas","🥷","P.A.A.A.S."],["chakra","輪","Chakra"],["frasi","言","Frasi"],["dispense","巻","Dispense"],["blog","記","Blog"]];
 $("nav").innerHTML=tabs.map(t=>`<button type="button" data-t="${t[0]}" class="${t[0]==="paaas"?"paaas-btn":""}"><b>${t[1]}</b>${t[2]}</button>`).join("");
 
 function openPaaas(){
   $("paaas-modal").classList.add("open");
   $("ladro").classList.add("on");
+  setTimeout(initScrollFade,50);
 }
 function closePaaas(){
   $("paaas-modal").classList.remove("open");
@@ -214,18 +286,28 @@ function closePaaas(){
 function show(){const h=(location.hash||"#home").slice(1);
  if(h==="paaas"){openPaaas();return;}
  const k=tabs.some(t=>t[0]==h&&t[0]!=="paaas")?h:"home";
- document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==k));
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==k))}
+ document.querySelectorAll("main > section").forEach(s=>s.classList.toggle("on",s.id==k));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==k));
+ setTimeout(initScrollFade,30)}
 
 $("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.t==="paaas"){openPaaas();return;}
  location.hash=b.dataset.t};
 window.addEventListener("hashchange",show);
 $("open-paaas-tool").onclick=openPaaas;
+$("open-paaas-home").onclick=openPaaas;
 $("open-paaas-blog").onclick=openPaaas;
 $("close-paaas").onclick=closePaaas;
+$("paaas-to-tarot").onclick=()=>{closePaaas();location.hash="carte"};
 
-// Ladro che segue il cursore dentro P.A.A.A.S.
+$("toggle-libro").onclick=e=>{
+ e.preventDefault();
+ const d=$("libro-dettaglio");
+ const open=d.style.display==="none";
+ d.style.display=open?"block":"none";
+ e.target.textContent=open?"Chiudi scheda libro":"Leggi prologo e scheda libro";
+};
+
 const ladro=$("ladro");
 let lx=window.innerWidth/2,ly=window.innerHeight/2,tx=lx,ty=ly;
 window.addEventListener("mousemove",e=>{tx=e.clientX;ty=e.clientY});
@@ -233,17 +315,18 @@ window.addEventListener("touchmove",e=>{if(e.touches[0]){tx=e.touches[0].clientX
 function segui(){lx+=(tx-lx)*.12;ly+=(ty-ly)*.12;ladro.style.left=lx+"px";ladro.style.top=ly+"px";requestAnimationFrame(segui)}
 segui();
 
-// Indovinello ingresso P.A.A.A.S.
 function controllaRisposta(){
  const v=$("risposta").value.trim().toLowerCase();
  const ok=v==="tastiera"||v==="la tastiera";
  $("esito").textContent=ok?"Giusto, il Ladro ti lascia passare.":"Sbagliato. Il Ladro scuote la testa.";
- if(ok)$("materiale").hidden=false;
+ if(ok){
+  $("materiale").hidden=false;
+  setTimeout(initScrollFade,50);
+ }
 }
 $("invia").onclick=controllaRisposta;
 $("risposta").onkeydown=e=>{if(e.key==="Enter")controllaRisposta()};
 
-// PDF collegati ai file
 const PDF_FILES=[
  {nome:"Dispensa_CICS_Anno_1_1.pdf",url:"/_blob/8f337426f4d0298e241e04eb5554708a"},
  {nome:"Volantino_Gift_Cross.pdf",url:"/_blob/38195ab2ce57ab66f8af62fb97cad2a1"},
@@ -267,7 +350,8 @@ $("oz").onchange=oro;
 function num(){const v=$("dn").value,nm=$("nm").value.trim();let h="";
  if(v){const c=red(digs(v.replace(/-/g,"")));h+=`<div class="card"><div class="big">${c}</div><h3>Cammino di vita</h3>${lo(NUM[c])}</div>`}
  if(nm){const t=nameVal(nm),c=red(t);h+=`<div class="card"><div class="big">${c}</div><h3>Espressione (somma ${t})</h3>${lo(NUM[c])}</div>`}
- $("nout").innerHTML=h||'<p class="small">Inserisci data e nome per calcolare i tuoi numeri.</p>'}
+ $("nout").innerHTML=h||'<p class="small">Inserisci data e nome per calcolare i tuoi numeri.</p>';
+ initScrollFade()}
 $("dn").oninput=num;$("nm").oninput=num;
 
 const AC=["#d1141f","#e8731a","#e6c229","#2f9e57","#3aa0d8","#6a5bd8","#a678d8","#c9a24a","#ece4d3"],KN=["","一","二","三","四","五","六","七","八","九"],NAMES=("|Nascita|Specchio|Sogno|Terra|Viaggio|Nutrimento|Abisso|Rabbia|Perdita|Primo Respiro|Legame|Mantra|Rimozione|Tempesta|Metta|Discesa|Volontà|Lutto|Scintilla|Dualità|Fantasia|Radice|Impermanenza|Perdono|Paura|Svezzamento|Distacco|Risveglio|Maschera|Voce|Corpo|Fuga|Cura|Meditazione|Confine|Resa|Seme|Proiezione|Canto|Tamas|Rajas|Sattva|Vuoto|Sovranità|Coscienza Integrata|Soglia|Incontro|Mandala|Muro|Ruota|Compassione|Mare Calmo|Coraggio|Nirvana|Aurora|Sangha|Racconto|Karma|Caduta|Armonia").split("|");
@@ -297,10 +381,11 @@ function gcalc(){const P=[...document.querySelectorAll(".gp")],N=[...document.qu
  let y=0,c=0,h="";
  N.forEach((n,i)=>{const v=Math.round(+n.value);if(!(v>=1&&v<=60))return;c++;const up=O[i].value=="1",r=red(v,false);if(up)y++;
   h+=`<div class="card" style="display:flex;gap:12px;align-items:flex-start"><div class="cv">${cardSVG(v,up)}</div><div><h3>${esc(P[i].value)} - ${up?"SÌ":"NO"}</h3><p class="small">Carta ${v}, riduzione ${r}${up?"":", rovesciata"}</p>${lo(NUM[r])}</div></div>`});
- $("gout").innerHTML=c?`<div class="card"><div class="big">${y*2>c?"SÌ":y*2<c?"NO":"PARI"}</div><h3>${y} sì, ${c-y} no su ${c}</h3><p class="small">Regola base: vince la maggioranza.</p></div>`+h:'<p class="small">Inserisci almeno una carta.</p>'}
+ $("gout").innerHTML=c?`<div class="card"><div class="big">${y*2>c?"SÌ":y*2<c?"NO":"PARI"}</div><h3>${y} sì, ${c-y} no su ${c}</h3><p class="small">Regola base: vince la maggioranza.</p></div>`+h:'<p class="small">Inserisci almeno una carta.</p>';
+ initScrollFade()}
 $("gcalc").onclick=gcalc;
 $("grnd").onclick=()=>{const s=new Set();while(s.size<5)s.add(1+Math.floor(Math.random()*60));[...s].forEach((v,i)=>{document.querySelectorAll(".gn")[i].value=v;document.querySelectorAll(".go")[i].value=Math.random()<.5?"1":"0"});gcalc()};
-function lista(){$("flist").innerHTML=mine.length?mine.map((f,i)=>`<div class="card"><span class="tag ${f.k=="o"?"o":"l"}">${f.k=="o"?"Ombra":"Luce"}</span>${esc(f.t)}<div class="small">${f.s==-1?"Tutti i segni":Z[f.s][0]} - <a href="#frasi" data-d="${i}">elimina</a></div></div>`).join(""):'<p class="small">Nessuna frase ancora.</p>'}
+function lista(){$("flist").innerHTML=mine.length?mine.map((f,i)=>`<div class="card"><span class="tag ${f.k=="o"?"o":"l"}">${f.k=="o"?"Ombra":"Luce"}</span>${esc(f.t)}<div class="small">${f.s==-1?"Tutti i segni":Z[f.s][0]} - <a href="#frasi" data-d="${i}">elimina</a></div></div>`).join(""):'<p class="small">Nessuna frase ancora.</p>';initScrollFade()}
 $("fadd").onclick=()=>{const t=$("ft").value.trim();if(!t)return;mine.push({t,s:+$("fs").value,k:$("fk").value});save();$("ft").value="";lista();oro()};
 $("flist").onclick=e=>{if(e.target.dataset.d!==undefined){e.preventDefault();mine.splice(+e.target.dataset.d,1);save();lista();oro()}};
 
@@ -312,17 +397,46 @@ const R=document.documentElement;
 function setTh(t){R.dataset.theme=t;$("bt").textContent=t=="dark"?"日 Giorno":"月 Notte";try{localStorage.setItem("lo_theme",t)}catch(e){}}
 let th="dark";try{th=localStorage.getItem("lo_theme")||"dark"}catch(e){}
 setTh(th);$("bt").onclick=()=>setTh(R.dataset.theme=="dark"?"light":"dark");
+
 const DS=[{k:"一",t:"Numerologia: guida di base",d:"Tabella pitagorica, cammino di vita e significati dei numeri.",f:"numerologia_guida_base.pdf",h:()=>`<p>La numerologia dà un significato simbolico ai numeri, come spunto di riflessione. Non ha validazione scientifica.</p><h4>Tabella pitagorica</h4><p>1 A J S - 2 B K T - 3 C L U - 4 D M V - 5 E N W - 6 F O X - 7 G P Y - 8 H Q Z - 9 I R</p><h4>Cammino di vita</h4><p>Somma le cifre della data di nascita fino a una sola cifra (si fermano 11, 22 e 33). Esempio: 15/03/1990 = 28, poi 10, poi 1.</p><h4>I numeri</h4>`+[1,2,3,4,5,6,7,8,9,11,22,33].map(n=>`<p><b>${n}</b></p>${lo(NUM[n])}`).join("")},
 {k:"二",t:"Le carte 26 e 40",d:"Svezzamento e Tamas: numeri, lavoro e pratica.",f:"luce_ombra_numerologia_26_40.pdf",h:()=>`<h4>26 - Svezzamento (8)</h4><p>Il passaggio dal farsi nutrire al reggersi da sole. Cifre 2 e 6: legame e cura. Somma 8: autonomia e potere personale. Il nome vale 49, poi 13, poi 4.</p><h4>40 - Tamas (4)</h4><p>Tamas è il primo dei tre Guna: inerzia, peso, oscurità. Cifre 4 e 0: materia e vuoto. Il 40 è il tempo della prova e del passaggio. Il nome vale 9: un ciclo si chiude.</p><h4>Insieme</h4><p>26+40 = 66, poi 12, poi 3. Differenza 14, poi 5. Prima la base (4), poi l’autonomia (8), poi l’espressione (3).</p><h4>Il lavoro</h4><p>Tamas: procrastinazione, fatica, paura di cominciare. Svezzamento: dipendenza da un ruolo o dall’approvazione altrui. Il passo fuori da Tamas è un gesto piccolo e ripetibile.</p><h4>Pratica di 4 settimane</h4><p>1 Fondamenta: un gesto al giorno. 2 Struttura: tre priorità. 3 Svezzamento: sostituisci una dipendenza con un gesto autonomo. 4 Movimento: condividi qualcosa di tuo.</p>`}];
+DS.push({k:"三",t:"Il cammino ermetico",d:"Ermetismo, alchimia e Sartre in modo semplice e psicofisico.",h:()=>"<p class=\"small\">Scaletta dei temi ispirata a una conversazione con l’AI “Maga Clara”, creata da <a href=\"https://www.instagram.com/emme_vuu\" target=\"_blank\" rel=\"noopener\">@emme_vuu</a> su Instagram. Testi riscritti e semplificati.</p><h4>L’ermetismo</h4><p>L’ermetismo è un insieme di idee che la tradizione fa risalire a Ermete Trismegisto, figura leggendaria nata dall’incontro tra il dio greco Hermes e il dio egizio Thot. I testi ermetici risalgono ai primi secoli dopo Cristo. La Tavola di Smeraldo, un breve testo famoso, contiene l’idea che ciò che è in basso è come ciò che è in alto: lo stesso schema si ripete a livelli diversi. In chiave psicofisica: mente e corpo si rispecchiano. Se il respiro è corto la mente si agita; se il respiro rallenta, di solito la mente si calma.</p><h4>I sette principi</h4><p><b>Mentalismo</b>: Tutto nasce dalla mente - I pensieri cambiano come viviamo lo stress</p><p><b>Corrispondenza</b>: Sopra come sotto - Corpo e mente si rispecchiano</p><p><b>Vibrazione</b>: Tutto si muove - Battito, respiro e sonno hanno ritmi</p><p><b>Polarità</b>: Gli opposti sono gradi della stessa cosa - Luce e ombra, calma e tensione</p><p><b>Ritmo</b>: Tutto va e viene - L’energia sale e scende nella giornata</p><p><b>Causa-effetto</b>: Nulla accade per caso - Le abitudini producono effetti</p><p><b>Genere</b>: In ognuno c’è una parte attiva e una ricettiva - Agire e ascoltare si bilanciano</p><p class=\"small\">I sette principi arrivano dal Kybalion, un libro del 1908, non dai testi antichi. Sono idee esoteriche, non scienza.</p><h4>L’armamentario dell’alchimista</h4><p>L’athanor è il forno che brucia a lungo con calore costante. L’alambicco distilla, cioè separa ciò che evapora da ciò che resta. La storta è un recipiente dal collo curvo per distillare. Mortaio e pestello frantumano la materia. Sono gli antenati degli strumenti di laboratorio. I Tre Principi, ripresi da Paracelso, sono Zolfo (anima), Mercurio (spirito) e Sale (corpo). Ai metalli corrispondevano i pianeti: oro e Sole, argento e Luna, mercurio e Mercurio, rame e Venere, ferro e Marte, stagno e Giove, piombo e Saturno. In chiave psicofisica: distillare vuol dire scegliere ciò che serve e lasciare andare il resto; il calore costante dell’athanor è la costanza delle abitudini.</p><h4>La Pietra Filosofale e le quattro fasi</h4><p><b>Nigredo</b>: Annerimento, dissoluzione - Stanchezza o crisi: servono riposo e ascolto</p><p><b>Albedo</b>: Purificazione - Fare ordine: sonno regolare, respiro, pulizia</p><p><b>Citrinitas</b>: Risveglio, chiarezza - Luce, movimento, idee nuove</p><p><b>Rubedo</b>: Compimento - Azione piena: ciò che hai imparato diventa vita</p><p class=\"small\">La Pietra Filosofale doveva trasformare i metalli in oro. Per alcuni alchimisti era oro vero; per altri, e soprattutto per lo psicologo Carl Jung, era un simbolo del cambiamento interiore. Per questo la nigredo somiglia al confronto con la propria ombra.</p><h4>Sartre e l’alchimia esistenziale</h4><p>Sartre non ha mai parlato di alchimia: è un paragone. La sua frase “l’esistenza precede l’essenza” significa che nessuno nasce con una natura già decisa: ci definiamo con le scelte. Per Sartre siamo condannati a essere liberi: anche non scegliere è una scelta. Il paragone è questo: la vita ti dà la materia prima, tu scegli cosa farne.</p><h4>Mini-pratica</h4><p>1. Respira: inspira contando fino a 4, espira fino a 6, per tre minuti.<br>2. Nomina la fase in cui sei: nigredo, albedo, citrinitas o rubedo.<br>3. Scegli un gesto piccolo adatto a quella fase.<br>4. A sera scrivi una riga su ciò che hai scelto.</p><h4>Domande veloci</h4><p><b>Chi è Ermete Trismegisto?</b>: Figura leggendaria che unisce Hermes e Thot.</p><p><b>Da dove vengono i 7 principi?</b>: Dal Kybalion, 1908.</p><p><b>Che cos’è l’athanor?</b>: Il forno dell’alchimista, a calore costante.</p><p><b>Quali sono le quattro fasi?</b>: Nigredo, albedo, citrinitas, rubedo.</p><p><b>Sartre parlava di alchimia?</b>: No, è un paragone.</p>"},{k:"四",t:"I cloni",d:"Dal laboratorio all’identità, in modo semplice e psicofisico.",h:()=>"<h4>Che cos’è un clone</h4><p>Un clone è una copia fatta con lo stesso materiale di partenza. In biologia ha lo stesso DNA dell’originale. Esistono cloni naturali: gemelli identici, batteri che si dividono, piante da talea. In informatica un clone è una copia esatta di un disco, di una macchina virtuale o di un repository (git clone).</p><h4>Come nasce un clone in laboratorio</h4><p>La pecora Dolly, nata nel 1996 al Roslin Institute, in Scozia, è stata il primo mammifero clonato da una cellula adulta. Il nucleo di una cellula adulta è stato messo in un ovulo svuotato del suo nucleo: si chiama trasferimento nucleare.</p><h4>Stesso DNA, stessa persona?</h4><p>No. Anche i gemelli identici, che hanno lo stesso DNA, hanno impronte digitali diverse e caratteri diversi. Corpo e cervello cambiano con ambiente, cibo, esperienze e stress. Il DNA è il materiale di partenza, non il destino. In termini psicofisici: corpo e mente si formano insieme, vivendo. Come dice Sartre, l’esistenza precede l’essenza: chi diventi non è deciso in partenza.</p><h4>Pro e contro</h4><p><b>Biologia</b>: Ricerca, cellule staminali, protezione di specie a rischio - Questioni etiche, poche riuscite, salute degli animali clonati, meno varietà genetica</p><p><b>Informatica</b>: Backup, test su copie, installazioni uguali - Copie non autorizzate, errori copiati insieme all’originale</p><p class=\"small\">La clonazione umana a scopo riproduttivo è vietata in molti Paesi, tra cui l’Italia.</p><h4>Esercizio</h4><p>1. Scrivi tre cose che ti rendono diversa da una copia di te stessa di dieci anni fa.<br>2. Per ognuna chiediti: l’ho scelta io o è capitata?</p><h4>Domande veloci</h4><p><b>In una frase, che cos’è un clone?</b>: Una copia fatta con lo stesso materiale.</p><p><b>Come è stata fatta Dolly?</b>: Con il trasferimento nucleare di una cellula adulta.</p><p><b>Un clone è uguale in tutto?</b>: No: stesso DNA, ma vita ed esperienze diverse.</p><p><b>Che cosa fa git clone?</b>: Copia un repository intero, con la sua storia.</p>"});
+DS.push({k:"五",t:"Tarocchi e psicologia: cosa dice la ricerca",d:"Che cosa dice la ricerca: Jung, studi ed effetto Barnum.",h:()=>"<h4>In breve</h4><p>Non esiste una scoperta scientifica che dimostri che i tarocchi siano psicoterapia. Esistono idee di alcuni psicologi, pochi studi piccoli e alcune spiegazioni psicologiche del perché le letture sembrino accurate. I tarocchi possono essere usati come spunto per riflettere su di sé. Non sostituiscono una terapia.</p><h4>Jung e gli archetipi</h4><p>Carl Gustav Jung non ha fatto esperimenti sui tarocchi. In “Gli archetipi dell’inconscio collettivo” scrive che le immagini dei tarocchi sembrano discendere da lontano dagli archetipi di trasformazione, simili a quelle dell’alchimia, e cita una conferenza del professor Bernoulli. Nei seminari del 1930-34, ricostruiti dagli appunti dei partecipanti, le descrive come immagini psicologiche, simboli con cui l’inconscio “gioca”. Per spiegare la divinazione usò anche la sincronicità: coincidenze che sembrano avere un significato. Sono idee teoriche, non risultati sperimentali.</p><h4>Che cosa dicono gli studi</h4><p><b>Hofer (2009), tesi di dottorato, Università di Victoria</b>: Ha intervistato quattro donne che usano i tarocchi per riflettere su di sé, non per prevedere il futuro. Le interviste indicano che le carte danno nuove prospettive e aiutano a individuare desideri e obiettivi. - Solo quattro persone: non si può generalizzare</p><p><b>Ivtzan (2007), Journal of Parapsychology</b>: Rassegna delle spiegazioni “psichiche” e “psicologiche” dei tarocchi. - È una rassegna, non una prova che funzionino</p><p><b>Rassegne divulgative (Psych Central)</b>: Riassumono che la ricerca sui benefici dei tarocchi è limitata e che mancano regole e controlli. - Non sono studi originali</p><p class=\"small\">La ricerca sull’uso terapeutico dei tarocchi è ancora molto scarsa.</p><h4>Perché le letture sembrano giuste</h4><p>L’effetto Barnum è la tendenza a riconoscersi in frasi vaghe che sembrano personali: lo dimostrò lo psicologo Bertram Forer nel 1948. La lettura a freddo è l’arte di indovinare dai segnali di chi hai davanti. In momenti di incertezza, inoltre, credere di poter prevedere il futuro dà un senso di controllo. Può consolare, ma diventa un problema se si cercano risposte di continuo per calmare l’ansia.</p><h4>Come usarli bene</h4><p>1. Fai domande aperte (“che cosa devo guardare?”) invece di “che cosa succederà?”.<br>2. Pesca una carta e scrivi che cosa ti fa pensare o sentire.<br>3. Non prendere decisioni importanti su salute, soldi o relazioni solo in base alle carte.<br>4. Se stai male o hai paura, parla con un medico o uno psicologo.<br>5. Non ricorrere alle carte più volte al giorno per rassicurarti.</p><h4>Domande veloci</h4><p><b>I tarocchi sono psicoterapia?</b>: No. Possono essere uno spunto per riflettere.</p><p><b>Che cosa pensava Jung?</b>: Che le immagini somigliassero agli archetipi: un’idea teorica, non una prova.</p><p><b>Perché le letture sembrano precise?</b>: Effetto Barnum e lettura a freddo.</p><p><b>Che cosa dicono gli studi?</b>: Pochi e piccoli: servono più ricerche.</p><h4>Fonti</h4><p>1. Hofer, G. M. (2009). Tarot cards: an investigation of their benefit as a tool for self reflection. Tesi di dottorato, University of Victoria.<br>2. Ivtzan, I. (2007). Tarot cards: a literature review and evaluation of psychic versus psychological explanations. Journal of Parapsychology, 71.<br>3. Jung, C. G. Gli archetipi dell’inconscio collettivo (Opere, vol. 9/1, par. 81).<br>4. Jung, C. G. Visions: Notes of the Seminar Given in 1930-1934 (a cura di C. Douglas, Princeton University Press, 1997).<br>5. Psych Central. Using tarot in psychotherapy (rassegna divulgativa).</p>"},{k:"六",t:"Il terzo occhio: Ajna, ghiandola pineale e attenzione",d:"Ajna, ghiandola pineale e attenzione.",h:()=>"<h4>In breve</h4><p>Il terzo occhio è un’immagine che compare in molte tradizioni: un occhio interiore tra le sopracciglia che “vede” oltre le apparenze. Nella tradizione dei chakra è Ajna, il sesto chakra. Non è un organo che si trovi nel corpo umano: è un simbolo di attenzione, intuizione e chiarezza.</p><h4>Ajna nella tradizione</h4><p><b>Nome</b>: Ajna, dal sanscrito “comando”</p><p><b>Posizione</b>: Tra le sopracciglia</p><p><b>Colore</b>: Indaco</p><p><b>Temi</b>: Intuizione, visione, chiarezza</p><p><b>Luce</b>: Chiarezza, ascolto di sé</p><p><b>Ombra</b>: Illusione, confusione, fantasticare</p><h4>La ghiandola pineale</h4><p>Nel cervello c’è la ghiandola pineale, piccola come un pisello. Produce melatonina, l’ormone che aiuta a regolare il ritmo sonno-veglia, e riceve indirettamente dagli occhi le informazioni sulla luce. Nel Seicento il filosofo Cartesio la considerò la sede dell’anima, e da allora viene spesso collegata al terzo occhio. In alcuni animali, come la tuatara e certe lucertole, esiste davvero un “occhio parietale” sensibile alla luce; negli esseri umani no. Non c’è prova scientifica che la pineale si possa “aprire” o “attivare” con integratori, diete o esercizi.</p><h4>Attenzione e luce, in modo psicofisico</h4><p>La parte utile della tradizione è pratica: portare l’attenzione su un punto fermo. Meditare o fissare un punto, come la fiamma di una candela, allena la concentrazione e può aiutare a rilassarsi. Conta anche la luce: la luce del giorno al mattino e il buio alla sera aiutano il ritmo del sonno, e il sonno incide su umore e lucidità.</p><h4>Luce e ombra dell’intuizione</h4><p>Luce: ascoltare i segnali del corpo e dell’ambiente, osservare con calma. Ombra: scambiare ogni sensazione per un “segno”, sentirsi speciali, evitare la realtà. L’intuizione è utile quando poi la si verifica con i fatti.</p><h4>Mini-pratica</h4><p>1. Siediti comoda e fissa un punto davanti a te per un minuto.<br>2. Chiudi gli occhi e porta l’attenzione tra le sopracciglia, senza forzare.<br>3. Respira lento: inspira contando fino a 4, espira fino a 6, per tre minuti.<br>4. Apri gli occhi e scrivi una cosa che hai notato, senza interpretarla.</p><h4>Quando fermarsi</h4><p>Se compaiono vertigini, ansia forte o confusione, interrompi la pratica; se persistono, parla con un medico. Nessuna pratica sostituisce le cure.</p><h4>Domande veloci</h4><p><b>Che cos’è Ajna?</b>: Il sesto chakra, tra le sopracciglia, di colore indaco.</p><p><b>Il terzo occhio esiste?</b>: Come organo umano no: è un simbolo.</p><p><b>Che cosa fa la ghiandola pineale?</b>: Produce melatonina e aiuta il ritmo sonno-veglia.</p><p><b>Si può “aprire”?</b>: Non ci sono prove; la pratica serve per attenzione e calma.</p><h4>Fonti</h4><p>1. Tradizione dei chakra: Ajna (sanscrito ājñā, “comando”).<br>2. Descartes, Le passioni dell’anima (1649).<br>3. Manuali di fisiologia e neuroscienze: ghiandola pineale e melatonina.<br>4. Letteratura zoologica sull’occhio parietale di tuatara e lucertole.</p>"});
 $("dlist").innerHTML=DS.map((d,i)=>`<div class="card"><div class="k">${d.k}</div><h3>${SHU}${d.t}</h3><p class="small">${d.d}</p><button class="btn sm" type="button" data-r="${i}">Leggi</button></div>`).join("");
-$("dlist").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const d=DS[+b.dataset.r];
- $("dread").innerHTML=`<div class="card"><h3>${SHU}${d.t}</h3>${d.h()}<button class="btn sm" type="button" id="dx">Chiudi</button></div>`;$("dx").onclick=()=>{$("dread").innerHTML=""};$("dread").scrollIntoView({behavior:"smooth",block:"start"})};
+function openDs(i){const d=DS[i];$("dread").innerHTML=`<div class="card"><h3>${SHU}${d.t}</h3>${d.h()}<button class="btn sm" type="button" id="dx">Chiudi</button></div>`;$("dx").onclick=()=>{$("dread").innerHTML=""};$("dread").scrollIntoView({behavior:"smooth",block:"start"})}
+$("dlist").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;openDs(+b.dataset.r)};
+
 const BLOG=[{d:"30 novembre 2026",t:"Perché Luce e Ombra",h:"光影 si legge kōei e si può tradurre “ombra chiara”: una luce che ha dentro un po’ di buio, o un buio che lascia passare la luce. Questo posto nasce da lì: carte, numeri e segni per guardare entrambe le parti di sé, senza sceglierne una."},{d:"30 novembre 2026",t:"Svezzamento e Tamas",h:"Una carta dice svezzamento: smettere di farsi nutrire per imparare a nutrirsi. L’altra dice Tamas: peso, inerzia, la fase buia prima del movimento. Messe vicine, raccontano un passaggio: prima ci si ferma e si costruisce una base, poi si diventa autonomi."}];
-$("blg").innerHTML=BLOG.map(b=>`<details class="card"><summary><b>${b.t}</b> <span class="small">${b.d}</span></summary><p>${b.h}</p></details>`).join("");
+BLOG.unshift({d:"2 dicembre 2026",t:"Il cammino ermetico",h:"Dall’alambicco alla Pietra Filosofale: l’alchimia come mappa del cambiamento, letta in modo semplice, con mente e corpo insieme. Spunto di partenza da un’AI creata da <a href=\"https://www.instagram.com/emme_vuu\" target=\"_blank\" rel=\"noopener\">@emme_vuu</a> su Instagram.",r:2},{d:"2 dicembre 2026",t:"I cloni: stesso DNA, stessa persona?",h:"Anche i gemelli identici hanno impronte e caratteri diversi: il DNA è il materiale di partenza, non il destino.",r:3});
+BLOG.unshift({d:"2 dicembre 2026",t:"Tarocchi e psicologia: cosa dice la ricerca",h:"Non è psicoterapia, ma può essere uno spunto per riflettere. Jung, studi piccoli ed effetto Barnum, in due pagine.",r:4},{d:"2 dicembre 2026",t:"Il terzo occhio",h:"Ajna, la ghiandola pineale e l’attenzione: che cosa è simbolo e che cosa è scienza.",r:5});
+$("blg").innerHTML=BLOG.map(b=>`<details class="card"><summary><b>${b.t}</b> <span class="small">${b.d}</span></summary><p>${b.h}</p>${b.r!==undefined?`<button class="btn sm" type="button" data-ds="${b.r}">Leggi la dispensa</button>`:""}</details>`).join("");
+$("blg").addEventListener("click",e=>{const b=e.target.closest("[data-ds]");if(!b)return;location.hash="dispense";setTimeout(()=>openDs(+b.dataset.ds),60)});
 
 const HAIKU=[["Luce sul tetto","l’ombra si fa più piccola","ma resta con me"],["Notte di vetro","un’ombra chiara respira","sotto la luna"],["Ombra gentile","non devi fuggire via","siediti qui accanto"],["Prima dell’alba","il buio è un mare calmo","che aspetta la riva"],["Foglia d’autunno","cade senza rimpianto","il vento la porta"],["Un passo piccolo","la montagna non si sposta","io sì, ogni giorno"],["Tamas pesante","il sasso non chiede nulla","poi rotola via"],["Lanterna accesa","nel vicolo stretto e scuro","il gatto la segue"],["Il loto si apre","dal fango senza vergogna","verso la luce"],["Silenzio al tempio","una campana lontana","il respiro torna"],["Spada nel fodero","la forza più silenziosa","è saper restare"],["Pioggia sui coppi","ogni goccia è una lezione","passa e rimane"],["Ombra sul muro","somiglia a una mia parte","che non ho salutato"],["Luna di novembre","il sentiero è scuro e chiaro","lo cammino adesso"],["Carta rovesciata","dice no con gentilezza","e poi mi guarda"],["Svezzamento","il mondo arriva a grandi passi","ho fame di me"],["Nebbia al mattino","non vedo la strada intera","ma il passo sì"],["Rami di ciliegio","fiorire dura un istante","basta per sempre"],["Ninja nel buio","non si nasconde dall’ombra","ne impara il passo"],["Mare d’inverno","dentro ogni onda un ritorno","dentro me un respiro"],["Stanco corvo nero","posa le ali sul ramo","il cielo può attendere"],["Incenso sottile","disegna un filo di luce","poi sale e si scioglie"],["Ciò che trattengo","pesa più di una montagna","lo poso, respiro"],["Stelle sul tetto","non chiedono di essere","vicine o lontane"],["Specchio d’acqua scura","mi restituisce il volto","senza maschera"],["Porta socchiusa","metà luce metà ombra","entro nel mezzo"],["Gatto sul davanzale","il sole gli scalda l’ombra","la notte lo aspetta"],["Giorno che finisce","ringrazio ciò che è stato","e lascio la luce"]];
 function hk(){const d=new Date(),g=Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5);$("hk").innerHTML=HAIKU[g%HAIKU.length].map(l=>`<span style="display:block">${l}</span>`).join("")}
-oro();num();carta();lista();home();show();
+
+let scrollObs=null;
+function initScrollFade(){
+  if(scrollObs)scrollObs.disconnect();
+  const els=document.querySelectorAll(".card, .fade-scroll");
+  els.forEach(el=>el.classList.add("fade-scroll"));
+  if(!("IntersectionObserver" in window)){
+    els.forEach(el=>el.classList.add("in-view"));
+    return;
+  }
+  scrollObs=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("in-view");
+      }else{
+        entry.target.classList.remove("in-view");
+      }
+    });
+  },{threshold:0.08,rootMargin:"0px 0px -20px 0px"});
+  els.forEach(el=>scrollObs.observe(el));
+}
+
+oro();num();carta();lista();home();show();initScrollFade();
 </script>
 </body>
 </html>
